@@ -27,10 +27,11 @@
 
 <!-- ── 1. the title screen ── -->
 <section class="title-screen" id="title" aria-labelledby="hero-name">
-    <canvas class="vortex" id="vortex" aria-hidden="true"></canvas>
+    <video class="bg-video" src="/video/earth.mp4" poster="/video/earth.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
     <div class="wrap title-inner">
         <p class="title-kicker">Hi, I'm Fabian. Online I go by Gilamby.</p>
         <h1 id="hero-name" class="title-name">Fabian <span>Corsalini</span></h1>
+        <p class="title-motto">I'm a dreamer. I believe everything is possible, so I build it.</p>
         <p class="title-who">Full-stack developer from Delft, 18. I build the screen people use and the server behind it. Right now I do that for real customers in Marbella.</p>
         <div class="title-buttons">
             <a class="btn start-btn" id="start-btn" href="#projects" role="button">Start</a>
@@ -41,12 +42,42 @@
 
 <!-- ── 2. the portal (only drawn by JavaScript) ── -->
 <div class="portal" id="portal" hidden aria-hidden="true">
-    <canvas id="portal-canvas"></canvas>
+    <video class="portal-video" id="portal-ring" src="/video/portal.mp4" muted playsinline preload="auto"></video>
+    <video class="portal-video" id="portal-warp" src="/video/warp.mp4" muted playsinline preload="auto"></video>
+    <div class="portal-white" id="portal-white"></div>
     <p class="portal-text" id="portal-text"></p>
 </div>
 
-<!-- ── 3. the universe ── -->
+<!-- ── 3. arrived: the Gilamby system, a 2D page with space videos ── -->
+<section class="system" id="system" aria-labelledby="system-title">
+    <video class="bg-video" src="/video/nebula.mp4" poster="/video/nebula.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="arrival" id="arrival" src="/video/flare.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="wrap system-inner">
+        <p class="eyebrow">you arrived in the Gilamby system</p>
+        <h2 id="system-title" class="system-title">Every planet is a dream I made real</h2>
+        <p class="system-lead">At eight I dreamed of making my own games. Since then I have turned ideas into software for a city, a company in Delft and customers in Marbella. Pick a planet, or explore the whole system in 3D.</p>
+        <ul class="planets">
+            <% for (const c of chapters) { %>
+            <li>
+                <a class="planet-card" href="#<%= { projects: 'projects', route: 'experience', about: 'about', skills: 'skills', hood: 'under-the-hood', contact: 'contact' }[c.id] %>">
+                    <span class="orb orb-<%= c.id %>" aria-hidden="true"></span>
+                    <span class="planet-nr"><%= c.nr %></span>
+                    <strong><%= c.name %></strong>
+                    <small><%= c.info %></small>
+                </a>
+            </li>
+            <% } %>
+        </ul>
+        <div class="system-actions">
+            <button type="button" class="btn btn-ghost" id="open-3d">Explore the system in 3D</button>
+            <button type="button" class="replay" id="replay">replay intro</button>
+        </div>
+    </div>
+</section>
+
+<!-- ── the 3D version of the system (opens on top of the page) ── -->
 <section class="stage" id="stage" aria-label="My universe: every planet is a part of my story"
+    data-nebula="/video/nebula.mp4"
     data-projects="<%= JSON.stringify(all.map(p => ({ slug: p.slug, title: p.title, year: p.year, image: p.image }))) %>">
     <canvas class="universe" id="universe" aria-hidden="true"></canvas>
     <div class="labels" id="labels" aria-hidden="true"></div>
@@ -54,7 +85,7 @@
     <div class="hud-layer">
         <div class="hud-top">
             <p class="hud-brand">Gilamby system</p>
-            <button type="button" class="replay" id="replay">replay intro</button>
+            <button type="button" class="replay" id="close-3d">close 3D [esc]</button>
             <p class="hud-hint">Click a planet, or type <kbd>help</kbd> in the terminal</p>
         </div>
 
@@ -74,7 +105,7 @@
             </form>
         </div>
 
-        <a class="scroll-hint" href="#projects">scroll for the full story ↓</a>
+
     </div>
 
     <aside class="planet-panel" id="panel" aria-labelledby="panel-title" hidden>
@@ -171,7 +202,8 @@
     <div class="panel-more"><a class="btn btn-small" href="#contact">Write a message</a><a class="btn btn-small btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">My CV</a></div>
 </template>
 
-<section class="section projects-section" id="projects" aria-labelledby="projects-title">
+<section class="section projects-section has-video" id="projects" aria-labelledby="projects-title">
+  <video class="section-video" src="/video/asteroids.mp4" poster="/video/asteroids.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">01 / selected work</p>
@@ -257,6 +289,7 @@
     <div class="section-head">
       <p class="eyebrow">02 / my route</p>
       <h2 id="journey-title">From Delft to Marbella, and next to Breda</h2>
+      <p>The solid line is the road I already travelled. The dashed line is my next dream: Applied Data Science &amp; AI at BUas.</p>
     </div>
     <div class="journey">
       <svg class="route" viewBox="0 0 520 560" role="img" aria-labelledby="route-title">
@@ -338,7 +371,8 @@
   </div>
 </section>
 
-<section class="section grid-bg" id="under-the-hood" aria-labelledby="hood-title">
+<section class="section grid-bg has-video hood-section" id="under-the-hood" aria-labelledby="hood-title">
+  <video class="section-video" src="/video/globe.mp4" poster="/video/globe.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap hood-grid">
     <div>
       <p class="eyebrow">05 / under the hood</p>
@@ -426,11 +460,12 @@
   </div>
 </section>
 
-<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+<section class="section contact-section has-video" id="contact" aria-labelledby="contact-title">
+  <video class="section-video" src="/video/nebula-2.mp4" poster="/video/nebula-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap two-col">
     <div>
       <p class="eyebrow">06 / contact</p>
-      <h2 id="contact-title">Let's talk</h2>
+      <h2 id="contact-title">Got a dream to build?</h2>
       <p>Questions about a project, an internship or my application? Send me a message. It goes straight into my own database.</p>
       <ul class="contact-list">
         <li><span>Email</span> <a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
@@ -479,4 +514,4 @@
 </section>
 
 </main>
-<%- include('partials/footer', { scripts: ['/js/vortex.js', '/js/home.js'], modules: ['/js/app.js'] }) %>
+<%- include('partials/footer', { scripts: ['/js/home.js'], modules: ['/js/app.js'] }) %>

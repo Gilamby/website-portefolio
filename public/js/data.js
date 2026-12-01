@@ -9,7 +9,8 @@ const isStatic = document.documentElement.classList.contains('static-site');
 
 // on GitHub Pages the API answers are saved files: /api/stats -> /api/stats.json
 async function getJson(url) {
-  const res = await fetch(isStatic ? url + '.json' : url);
+  const base = document.documentElement.dataset.base || '/';
+  const res = await fetch(isStatic ? base + url.slice(1) + '.json' : url);
   if (!res.ok) throw new Error(url + ' answered ' + res.status);
   return res.json();
 }

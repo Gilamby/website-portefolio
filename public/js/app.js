@@ -6,6 +6,9 @@
 import { Universe, hasWebGL } from './universe.js';
 
 const html = document.documentElement;
+// The preview version (a folder of files) uses paths like "../" instead of "/".
+const BASE = html.dataset.base || '/';
+const pageUrl = path => BASE + path + (html.dataset.base ? '/index.html' : '');
 const title = document.getElementById('title');
 const stage = document.getElementById('stage');
 const portal = document.getElementById('portal');
@@ -38,117 +41,76 @@ async function enter() {
     html.classList.add('entered');
     try { sessionStorage.setItem('gilamby-entered', '1'); } catch (e) { /* no storage */ }
     window.scrollTo(0, 0);
-    startUniverse();
-    if (universe) universe.arrive();
     portal.classList.add('is-done');
+
+    // a flash of fire when we arrive (a video on top, mixed with "screen")
+    const arrival = document.getElementById('arrival');
+    if (!still) {
+        arrival.currentTime = 0;
+        arrival.classList.add('is-on');
+        arrival.play().catch(() => {});
+        setTimeout(() => arrival.classList.remove('is-on'), 2200);
+    }
+
     await wait(900);
     portal.hidden = true;
     portal.classList.remove('is-done');
-    document.getElementById('terminal-input').focus({ preventScroll: true });
+    document.getElementById('portal-white').classList.remove('is-on');
+    document.getElementById('system-title').setAttribute('tabindex', '-1');
+    document.getElementById('system-title').focus({ preventScroll: true });
 }
 
+// ── the 3D version: opens on top of the page ──
+
+document.getElementById('open-3d').addEventListener('click', () => {
+    html.classList.add('three-d');
+    const first = !universe;
+    startUniverse();
+    if (universe && first) universe.arrive();
+    document.getElementById('terminal-input').focus({ preventScroll: true });
+});
+
+function close3d() {
+    closeAll(false);
+    html.classList.remove('three-d');
+    if (universe) universe.running = false;
+    document.getElementById('open-3d').focus({ preventScroll: true });
+}
+document.getElementById('close-3d').addEventListener('click', close3d);
+
 // ── 2. The portal ────────────────────────────────────────────────────────────
-// A jump to hyperspace: the stars become streaks of light that fly out of the
-// middle of the screen, faster and faster, until everything is white.
+// Two short space videos: first we fly into a ring of fire, then through
+// hyperspace. At the end the screen turns white and the universe appears.
+
+function playFor(video, seconds, startAt = 0) {
+    return new Promise(resolve => {
+        video.currentTime = startAt;
+        video.classList.add('is-on');
+        video.play().catch(() => {});
+        setTimeout(resolve, seconds * 1000);
+    });
+}
 
 async function runPortal() {
     portal.hidden = false;
-    const canvas = document.getElementById('portal-canvas');
-    const ctx = canvas.getContext('2d');
+    const ring = document.getElementById('portal-ring');
+    const warp = document.getElementById('portal-warp');
+    const white = document.getElementById('portal-white');
     const text = document.getElementById('portal-text');
-    const width = canvas.width = window.innerWidth;
-    const height = canvas.height = window.innerHeight;
-    const colors = ['#ffffff', '#dbe8ff', '#a9c8ff', '#6be4ff', '#f0c878'];
 
-    const streaks = [];
-    for (let i = 0; i < 420; i++) streaks.push(newStreak());
+    text.textContent = 'Opening the portal';
+    await playFor(ring, 2.2);                 // CSS zooms into the ring while it plays
 
-    function newStreak() {
-        return {
-            angle: Math.random() * Math.PI * 2,
-            distance: Math.random() * 40,
-            speed: 0.4 + Math.random() * 1.6,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            width: Math.random() * 2.2 + 0.4
-        };
-    }
+    text.textContent = 'Jumping to hyperspace';
+    await playFor(warp, 2.4, 4);              // the fast part of the warp video
+    ring.classList.remove('is-on');
+    ring.pause();
 
-    const total = 3600;
-    const start = performance.now();
-    let messageShown = 0;
-    const messages = ['Leaving Delft', 'Jumping to hyperspace', 'Arriving in the Gilamby system'];
-
-
-    await new Promise(resolve => {
-        function frame(now) {
-            const t = Math.min((now - start) / total, 1);
-            const speed = 2 + t * t * 40;          // slow at first, then very fast
-            const cx = width / 2;
-            const cy = height * 0.46;
-
-            // a dark blue layer that fades slowly: this makes the light trails
-            ctx.fillStyle = 'rgba(6, 14, 30, 0.3)';
-            ctx.fillRect(0, 0, width, height);
-            const haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(width, height) * 0.7);
-            haze.addColorStop(0, 'rgba(120, 160, 220, 0.10)');
-            haze.addColorStop(1, 'rgba(40, 70, 120, 0.06)');
-            ctx.fillStyle = haze;
-            ctx.fillRect(0, 0, width, height);
-
-            // the light in the middle (the door), getting bigger
-            const door = 30 + t * t * Math.max(width, height) * 0.9;
-            const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, door);
-            glow.addColorStop(0, 'rgba(255, 255, 240, 0.95)');
-            glow.addColorStop(0.25, 'rgba(150, 190, 255, 0.35)');
-            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.lineCap = 'round';
-            for (const s of streaks) {
-                const before = s.distance;
-                s.distance += s.speed * speed;
-                if (s.distance > Math.max(width, height)) Object.assign(s, newStreak());
-                const x1 = cx + Math.cos(s.angle) * before;
-                const y1 = cy + Math.sin(s.angle) * before;
-                const x2 = cx + Math.cos(s.angle) * s.distance;
-                const y2 = cy + Math.sin(s.angle) * s.distance;
-                ctx.strokeStyle = s.color;
-                ctx.globalAlpha = Math.min(1, s.distance / 200);
-                ctx.lineWidth = s.width * (1 + s.distance / 300);
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.stroke();
-                // some streaks have a small bright flare at the front
-                if (s.width > 2) {
-                    ctx.fillStyle = s.color;
-                    ctx.beginPath();
-                    ctx.arc(x2, y2, s.width * 1.6, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            ctx.globalAlpha = 1;
-
-            // the words change while we fly
-            const step = Math.min(messages.length - 1, Math.floor(t * messages.length));
-            if (step !== messageShown || !text.textContent) {
-                messageShown = step;
-                text.textContent = messages[step];
-            }
-
-            // at the end everything turns white
-            if (t > 0.85) {
-                ctx.fillStyle = `rgba(255, 255, 255, ${(t - 0.85) / 0.15})`;
-                ctx.fillRect(0, 0, width, height);
-            }
-
-            if (t < 1) requestAnimationFrame(frame);
-            else resolve();
-        }
-        requestAnimationFrame(frame);
-    });
-
+    text.textContent = 'Arriving in the Gilamby system';
+    white.classList.add('is-on');
+    await wait(500);
+    warp.pause();
+    warp.classList.remove('is-on');
     text.textContent = '';
 }
 
@@ -223,7 +185,10 @@ systemButtons.forEach(button => {
 document.getElementById('panel-close').addEventListener('click', () => closeAll());
 document.getElementById('deck-close').addEventListener('click', () => closeAll());
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeAll();
+    if (event.key === 'Escape') {
+        if (openId) closeAll();
+        else if (html.classList.contains('three-d')) close3d();
+    }
     if (!deck.hidden && event.key === 'ArrowRight') moveDeck(1);
     if (!deck.hidden && event.key === 'ArrowLeft') moveDeck(-1);
 });
@@ -358,7 +323,7 @@ const COMMANDS = {
             return print(`open: no project called "${arg}"`, 'err');
         }
         print(`opening ${project.title}...`, 'ok');
-        window.location.href = '/projects/' + project.slug;
+        window.location.href = pageUrl('projects/' + project.slug);
     },
     async curl(arg) {
         if (!arg || !arg.startsWith('/api/')) return print('usage: curl /api/projects', 'err');
@@ -380,7 +345,7 @@ const COMMANDS = {
         print('next: Applied Data Science & AI at BUas (Sept 2027)');
     },
     cv() {
-        printLink('my cv: ', 'Fabian-Corsalini-CV.pdf', '/Fabian-Corsalini-CV.pdf');
+        printLink('my cv: ', 'Fabian-Corsalini-CV.pdf', BASE + 'Fabian-Corsalini-CV.pdf');
     },
     github() {
         printLink('', 'github.com/Gilamby', 'https://github.com/Gilamby');
@@ -403,7 +368,7 @@ const COMMANDS = {
     },
     exit() {
         print('leaving the universe...', 'ok');
-        document.getElementById('projects').scrollIntoView();
+        close3d();
     }
 };
 
@@ -411,7 +376,7 @@ const COMMANDS = {
 function apiUrl(path) {
     if (!html.classList.contains('static-site')) return path;
     const name = path.replace(/^\/api\//, '').replace(/[?=&/]+/g, '-').replace(/-$/, '');
-    return `/api/${name || 'index'}.json`;
+    return `${BASE}api/${name || 'index'}.json`;
 }
 window.gilambyApiUrl = apiUrl;   // home.js uses it for the API panel
 
@@ -448,5 +413,4 @@ input.addEventListener('keydown', event => {
 print(html.classList.contains('static-site') ? 'gilamby universe v2.0, server snapshot loaded' : 'gilamby universe v2.0, connected to the server', 'ok');
 print('type help, or click a planet', 'dim');
 
-// already entered before in this tab: go straight to the universe
-if (html.classList.contains('entered')) startUniverse();
+

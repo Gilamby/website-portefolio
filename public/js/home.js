@@ -2,6 +2,17 @@
 // The page also works without it; this only makes it nicer.
 
 
+// ---------- background videos: only play when you can see them ----------
+
+const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const watchVideo = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting && !stillMotion) entry.target.play().catch(() => {});
+    else entry.target.pause();
+  }
+});
+document.querySelectorAll('.section-video, .bg-video').forEach(video => watchVideo.observe(video));
+
 // ---------- the project slider ----------
 
 const slides = document.getElementById('slides');

@@ -281,6 +281,7 @@ export class Universe {
         this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
         this.renderer.setClearColor(0x020409);
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
         this.scene = new THREE.Scene();
         this.camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
@@ -362,13 +363,18 @@ export class Universe {
         this.stars = new THREE.Points(geometry, new THREE.PointsMaterial({ size: 1.5, sizeAttenuation: false, vertexColors: true }));
         this.scene.add(this.stars);
 
-        // soft clouds of light far away, like the milky way
-        const clouds = [['rgba(60, 90, 170, 0.22)', -120, 60, -260, 300], ['rgba(40, 120, 160, 0.14)', 150, 30, -300, 260], ['rgba(200, 150, 90, 0.08)', 40, 120, -320, 220]];
-        for (const [c, x, y, z, size] of clouds) {
-            const cloud = glowSprite(c, size, 0.5);
-            cloud.position.set(x, y, z);
-            this.scene.add(cloud);
-        }
+        // a real video of a nebula behind everything
+        const video = document.createElement('video');
+        video.src = this.stage.dataset.nebula;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.crossOrigin = 'anonymous';
+        if (!this.still) video.play().catch(() => {});
+        const background = new THREE.VideoTexture(video);
+        background.colorSpace = THREE.SRGBColorSpace;
+        this.scene.background = background;
+        this.nebulaVideo = video;
     }
 
     buildHomePlanet() {

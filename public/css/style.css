@@ -823,9 +823,10 @@ html.entered .title-screen { display: none; }
 
 /* ---------- the universe (v2) ---------- */
 
-.stage { display: none; background: #060312; }
-html.entered .stage { display: block; }
-html.no-webgl .stage { display: block; }
+.stage { display: none; background: #020409; }
+/* the 3D system opens over the whole screen */
+html.three-d .stage { display: block; position: fixed; inset: 0; height: 100vh; height: 100dvh; min-height: 0; z-index: 70; }
+html.three-d body { overflow: hidden; }
 
 .hud-top {
   position: absolute; left: max(20px, calc((100vw - var(--wrap)) / 2 + 24px)); right: max(20px, calc((100vw - var(--wrap)) / 2 + 24px)); top: 18px;
@@ -989,3 +990,105 @@ html.no-webgl .stage { display: block; }
   color: #f2f6ff; text-shadow: 0 0 6px rgba(200, 225, 255, .5), 0 0 30px rgba(120, 170, 255, .35);
 }
 .chart-grid:has(> .chart-card:only-child) { grid-template-columns: 1fr; }
+
+/* ---------- videos ---------- */
+
+.bg-video, .section-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
+.title-screen::after {
+  /* dark on the left, so my name is easy to read on top of the video */
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(3, 6, 12, .85) 0%, rgba(3, 6, 12, .45) 50%, rgba(3, 6, 12, .1) 100%), linear-gradient(0deg, rgba(3, 6, 12, .7), transparent 30%);
+}
+.title-inner { z-index: 1; }
+@media (max-width: 720px) {
+  .title-screen::after { background: linear-gradient(180deg, rgba(3, 6, 12, .85) 0%, rgba(3, 6, 12, .55) 60%, rgba(3, 6, 12, .3) 100%); }
+  .bg-video { object-position: 70% 50%; }
+}
+
+.has-video { overflow: hidden; }
+.has-video > .wrap { position: relative; z-index: 1; }
+.section-video {
+  opacity: .32;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+}
+.hood-section .section-video { opacity: .4; left: 40%; width: 60%; }
+.contact-section .section-video { opacity: .5; }
+
+/* the portal: two videos and a white flash */
+.portal { background: #000; }
+.portal-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.portal-video.is-on { opacity: 1; }
+#portal-ring.is-on { animation: into-ring 2.4s ease-in forwards; }
+@keyframes into-ring { from { transform: scale(1); } to { transform: scale(3.2); } }
+.portal-white { position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .5s ease; }
+.portal-white.is-on { opacity: 1; }
+.portal-text { z-index: 2; }
+
+/* the flash of fire when you arrive */
+.arrival { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .6s ease; }
+.arrival.is-on { opacity: .85; }
+.hood-grid h2, .contact-section h2, .about-section h2 {
+  font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .01em;
+  color: #f2f6ff; text-shadow: 0 0 6px rgba(200, 225, 255, .45), 0 0 30px rgba(120, 170, 255, .3);
+}
+.hood-section .section-video {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(90deg, transparent, #000 30%), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* ---------- arrived: the system page ---------- */
+
+.system { position: relative; overflow: hidden; display: none; min-height: calc(100svh - 60px); align-items: center; padding: 72px 0 88px; }
+html.entered .system { display: flex; }
+.system::after { content: ''; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 70% at 50% 40%, rgba(3, 6, 12, .35), rgba(3, 6, 12, .85)); }
+.system-inner { position: relative; z-index: 1; width: 100%; text-align: center; }
+.system .eyebrow { display: inline-block; }
+.system-title {
+  font: 700 clamp(36px, 5.6vw, 76px)/1.05 'Cinzel', Georgia, serif; margin: 0 auto 18px; max-width: 14em; text-wrap: balance;
+  color: #f2f6ff; text-shadow: 0 0 6px rgba(200, 225, 255, .7), 0 0 30px rgba(120, 170, 255, .45), 0 0 80px rgba(90, 140, 255, .3);
+}
+.system-lead { font-size: 19px; color: #cfd8e3; max-width: 34em; margin: 0 auto 44px; }
+
+.planets { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 1100px; }
+.planet-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%;
+  padding: 22px 12px 18px; text-decoration: none; color: var(--text);
+  background: rgba(6, 12, 22, .55); border: 1px solid var(--line); border-radius: 14px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .35s ease, border-color .35s ease, background .35s ease;
+}
+.planet-card:hover, .planet-card:focus-visible { transform: translateY(-6px); border-color: var(--gold); background: rgba(10, 18, 32, .75); color: #fff; }
+.planet-card strong { font: 600 17px 'Cinzel', Georgia, serif; letter-spacing: .02em; color: #fff; }
+.planet-card small { font: 12px var(--mono); color: var(--muted); }
+.planet-nr { font: 12px var(--mono); color: var(--gold); margin-top: 10px; }
+
+/* small planets drawn with CSS: light from the top left, a dark night side */
+.orb {
+  width: 76px; height: 76px; border-radius: 50%; position: relative;
+  box-shadow: inset -16px -12px 26px rgba(0, 0, 0, .75), 0 0 26px var(--glow, rgba(120, 170, 255, .35));
+  transition: transform .5s ease;
+}
+.planet-card:hover .orb { transform: scale(1.08) rotate(-8deg); }
+.orb-projects { --glow: rgba(243, 201, 138, .45); background: repeating-linear-gradient(170deg, #ecd6aa 0 7px, #c99a62 7px 12px, #9a6236 12px 16px, #e2c08a 16px 22px); }
+.orb-projects::after { content: ''; position: absolute; left: -22px; right: -22px; top: 32px; height: 12px; border-radius: 50%; border: 3px solid rgba(232, 210, 168, .75); transform: rotate(-14deg); }
+.orb-route { --glow: rgba(255, 154, 106, .4); background: radial-gradient(circle at 30% 30%, #e08a5a, #a8492b 55%, #5a2216); }
+.orb-about { --glow: rgba(127, 208, 255, .45); background: radial-gradient(circle at 60% 40%, #6aa86e 0 9%, transparent 10%), radial-gradient(circle at 35% 62%, #b9a87a 0 7%, transparent 8%), radial-gradient(circle at 30% 30%, #2a7ac0, #0d3d72 60%, #061c3a); }
+.orb-skills { --glow: rgba(169, 200, 255, .45); background: repeating-linear-gradient(165deg, #d8e2f2 0 6px, #9cb0d6 6px 11px, #5a6fa6 11px 15px); }
+.orb-hood { --glow: rgba(255, 170, 90, .6); background: #000; box-shadow: 0 0 0 3px rgba(255, 200, 140, .9), 0 0 30px 8px rgba(255, 140, 60, .6); }
+.orb-hood::after { content: ''; position: absolute; left: -26px; right: -26px; top: 30px; height: 16px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 210, 150, .9), rgba(220, 110, 40, .4) 60%, transparent 72%); transform: rotate(-10deg); z-index: -1; }
+.orb-contact { --glow: rgba(223, 244, 255, .45); background: radial-gradient(circle at 30% 30%, #f2f7fc, #a8bedb 60%, #5f7699); }
+
+.system-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+.system .arrival { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; }
+
+@media (max-width: 980px) { .planets { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .planets { grid-template-columns: repeat(2, 1fr); } .system-lead { font-size: 17px; } }
+
+.title-motto {
+  font: 600 clamp(20px, 2.2vw, 26px)/1.35 'Cinzel', Georgia, serif; letter-spacing: .02em; max-width: 26em; margin-bottom: 14px;
+  color: #ffe2a6; text-shadow: 0 0 14px rgba(240, 180, 80, .45);
+}
+.footer-motto { font: 600 15px 'Cinzel', Georgia, serif; color: #ffe2a6; margin-right: 10px; letter-spacing: .04em; }
+.journey-section .section-head > p:not(.eyebrow) { color: var(--muted); }
