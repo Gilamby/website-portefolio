@@ -1,0 +1,482 @@
+<%- include('partials/head', {
+  title: 'Gilamby | Fabian Corsalini, full-stack developer',
+  description: 'Gilamby is the portfolio of Fabian Corsalini (18), full-stack developer from Delft. Projects with a front-end and a back-end: QR-Codex, RumboPilot, OptimaSys Facturen and more.',
+  bodyClass: 'home'
+}) %>
+<%
+    // ── helpers for this page ──
+    const sideNames = { front: 'Front-end', back: 'Back-end', design: 'Design' };
+    const short = (text, max) => text && text.length > max ? text.slice(0, text.lastIndexOf(' ', max)) + '…' : text;
+    const where = p => p.tag ? p.tag.split(' · ')[0] : '';
+    const all = featured.concat(more);
+    const preview = JSON.stringify({
+        count: all.length,
+        projects: featured.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, year: p.year, sides: p.sides, url: '/projects/' + p.slug }))
+    }, null, 2);
+    // the planets of my universe, in the order of my story
+    const chapters = [
+        { id: 'projects', nr: '01', name: 'Projects', info: all.length + ' projects' },
+        { id: 'route', nr: '02', name: 'My route', info: 'Delft → Marbella' },
+        { id: 'about', nr: '03', name: 'About me', info: 'who I am' },
+        { id: 'skills', nr: '04', name: 'Skills', info: 'front + back' },
+        { id: 'hood', nr: '05', name: 'Under the hood', info: 'this server' },
+        { id: 'contact', nr: '06', name: 'Contact', info: 'send a signal' }
+    ];
+%>
+<main id="main">
+
+<!-- ── 1. the title screen ── -->
+<section class="title-screen" id="title" aria-labelledby="hero-name">
+    <canvas class="vortex" id="vortex" aria-hidden="true"></canvas>
+    <div class="wrap title-inner">
+        <p class="title-kicker">Hi, I'm Fabian. Online I go by Gilamby.</p>
+        <h1 id="hero-name" class="title-name">Fabian <span>Corsalini</span></h1>
+        <p class="title-who">Full-stack developer from Delft, 18. I build the screen people use and the server behind it. Right now I do that for real customers in Marbella.</p>
+        <div class="title-buttons">
+            <a class="btn start-btn" id="start-btn" href="#projects" role="button">Start</a>
+            <a class="btn btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">Download my CV</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── 2. the portal (only drawn by JavaScript) ── -->
+<div class="portal" id="portal" hidden aria-hidden="true">
+    <canvas id="portal-canvas"></canvas>
+    <p class="portal-text" id="portal-text"></p>
+</div>
+
+<!-- ── 3. the universe ── -->
+<section class="stage" id="stage" aria-label="My universe: every planet is a part of my story"
+    data-projects="<%= JSON.stringify(all.map(p => ({ slug: p.slug, title: p.title, year: p.year, image: p.image }))) %>">
+    <canvas class="universe" id="universe" aria-hidden="true"></canvas>
+    <div class="labels" id="labels" aria-hidden="true"></div>
+
+    <div class="hud-layer">
+        <div class="hud-top">
+            <p class="hud-brand">Gilamby system</p>
+            <button type="button" class="replay" id="replay">replay intro</button>
+            <p class="hud-hint">Click a planet, or type <kbd>help</kbd> in the terminal</p>
+        </div>
+
+        <nav class="systems" aria-label="Planets">
+            <ul>
+                <% for (const c of chapters) { %>
+                <li><button type="button" data-planet="<%= c.id %>"><b><%= c.nr %></b> <%= c.name %> <span><%= c.info %></span></button></li>
+                <% } %>
+            </ul>
+        </nav>
+
+        <div class="terminal" id="terminal">
+            <ul class="terminal-log" id="terminal-log" aria-live="polite"></ul>
+            <form id="terminal-form" autocomplete="off">
+                <label for="terminal-input">fabian@gilamby:~$</label>
+                <input id="terminal-input" spellcheck="false" placeholder="type help">
+            </form>
+        </div>
+
+        <a class="scroll-hint" href="#projects">scroll for the full story ↓</a>
+    </div>
+
+    <aside class="planet-panel" id="panel" aria-labelledby="panel-title" hidden>
+        <button type="button" class="panel-close" id="panel-close">close [esc]</button>
+        <div id="panel-body"></div>
+    </aside>
+
+    <!-- the projects as hologram cards above a projector -->
+    <div class="holo-deck" id="deck" hidden>
+        <button type="button" class="panel-close deck-close" id="deck-close">close [esc]</button>
+        <p class="deck-title" id="deck-title">01 · Projects</p>
+        <div class="deck-cards" id="deck-cards">
+            <% all.forEach((p, i) => { %>
+            <article class="deck-card" data-index="<%= i %>">
+                <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><div class="deck-noimg"><%= p.title %></div><% } %>
+                <p class="deck-meta"><%= p.year %>, <%= where(p) %></p>
+                <h3><%= p.title %></h3>
+                <p><%= short(p.summary, 150) %></p>
+                <a class="btn btn-small" href="/projects/<%= p.slug %>" tabindex="-1">Open case study</a>
+            </article>
+            <% }) %>
+        </div>
+        <div class="deck-nav">
+            <button type="button" id="deck-prev" aria-label="Previous project">‹</button>
+            <span id="deck-count" aria-live="polite">1 / <%= all.length %></span>
+            <button type="button" id="deck-next" aria-label="Next project">›</button>
+        </div>
+        <div class="deck-projector" aria-hidden="true"></div>
+    </div>
+</section>
+
+<!-- the content of the planet panels -->
+<template id="tpl-route">
+    <p class="eyebrow">02 / my route</p>
+    <h2 id="panel-title">From Delft to Marbella, next Breda</h2>
+    <ol class="timeline">
+        <% for (const job of experience) { %>
+        <li><p class="tl-when"><%= job.when %></p><h3><%= job.title %></h3><p class="tl-org"><%= job.org %>, <%= job.place %></p><p><%= job.text %></p></li>
+        <% } %>
+        <li class="tl-next"><p class="tl-when">Sept 2027, next</p><h3>Applied Data Science &amp; AI</h3><p class="tl-org">Breda University of Applied Sciences</p></li>
+    </ol>
+</template>
+
+<template id="tpl-about">
+    <p class="eyebrow">03 / about me</p>
+    <div class="holo panel-holo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini"></div>
+    <h2 id="panel-title">Hi, I'm Fabian</h2>
+    <% for (const text of profile.about) { %><p><%= text %></p><% } %>
+    <h3>What's next</h3>
+    <p><%= profile.whyNext %></p>
+    <p class="ai-note"><%= profile.ai %></p>
+</template>
+
+<template id="tpl-skills">
+    <p class="eyebrow">04 / skills</p>
+    <h2 id="panel-title">Both sides of a web product</h2>
+    <% for (const group of skills) { %>
+    <div class="skill-group">
+        <h3><%= group.group %></h3>
+        <ul>
+            <% for (const item of group.items) { %>
+            <li><span class="skill-name"><%= item.name %></span><% if (item.projects.length) { %><span class="skill-used">Used in <%= item.projects.map(p => p.title).join(', ') %></span><% } %></li>
+            <% } %>
+        </ul>
+    </div>
+    <% } %>
+</template>
+
+<template id="tpl-hood">
+    <p class="eyebrow">05 / under the hood</p>
+    <h2 id="panel-title">This website has a back-end</h2>
+    <p>This website has its own Node.js back-end with a SQLite database. Try it in the terminal: type <kbd>curl /api/projects</kbd> or <kbd>curl /api/stats</kbd>.</p>
+    <% if (isStatic) { %><p class="api-note">This online version runs on GitHub Pages. GitHub Actions starts my server every day, saves every page and API answer, and GitHub serves those files. The live version with the admin and the contact form runs with <code>npm start</code>.</p><% } %>
+    <ol class="stack">
+        <li><strong>Browser</strong><span>HTML, CSS, JavaScript, three.js</span></li>
+        <li><strong>Express</strong><span>routes, API, login, security headers</span></li>
+        <li><strong>SQLite</strong><span>projects, messages, visits</span></li>
+        <li><strong>GitHub</strong><span>tests and deploy with GitHub Actions</span></li>
+    </ol>
+    <div class="panel-more"><a class="btn btn-small" href="#under-the-hood">See the live API panel</a><a class="btn btn-small btn-ghost" href="/data">Open the data page</a></div>
+</template>
+
+<template id="tpl-contact">
+    <p class="eyebrow">06 / contact</p>
+    <h2 id="panel-title">Send a signal</h2>
+    <p>Questions about a project, an internship or my application? I'd love to hear from you.</p>
+    <ul class="contact-list">
+        <li><span>Email</span> <a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
+        <li><span>Work</span> <a href="mailto:<%= contact.workEmail %>"><%= contact.workEmail %></a></li>
+        <li><span>Phone</span> <a href="tel:<%= contact.phone.replace(/\s/g, '') %>"><%= contact.phone %></a></li>
+        <li><span>LinkedIn</span> <a href="<%= contact.linkedin %>" target="_blank" rel="noopener">fabian-corsalini</a></li>
+        <li><span>GitHub</span> <a href="<%= contact.github %>" target="_blank" rel="noopener">Gilamby</a></li>
+    </ul>
+    <div class="panel-more"><a class="btn btn-small" href="#contact">Write a message</a><a class="btn btn-small btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">My CV</a></div>
+</template>
+
+<section class="section projects-section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">01 / selected work</p>
+      <h2 id="projects-title">Real products, for real people</h2>
+      <p>Most of these are used by customers, colleagues or a city. For each one I tell what the problem was, what I built and what I learned.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Show projects">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="back" aria-pressed="false">Back-end</button>
+      <button type="button" class="chip" data-filter="front" aria-pressed="false">Front-end</button>
+      <button type="button" class="chip" data-filter="design" aria-pressed="false">Design</button>
+    </div>
+
+    <!-- the big projects in a slider: pictures on top, the story below -->
+    <div class="slider" id="slider">
+      <div class="slides" id="slides" tabindex="0" aria-label="Projects, scroll sideways">
+        <% featured.forEach((p, i) => {
+             const gallery = ((p.details && p.details.gallery) || []).map(g => g[0]).filter(img => img !== p.image);
+             const thumbs = gallery.slice(0, 2);
+        %>
+        <article class="slide" data-sides="<%= p.sides.join(' ') %>" aria-label="<%= p.title %>, <%= i + 1 %> of <%= featured.length %>">
+          <div class="slide-pics <%= thumbs.length ? '' : 'slide-pics-one' %>">
+            <a class="slide-main" href="/projects/<%= p.slug %>" tabindex="-1" aria-hidden="true">
+              <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><%- include('partials/shot', { p }) %><% } %>
+            </a>
+            <% for (const img of thumbs) { %>
+            <a class="slide-thumb" href="/projects/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= img %>" alt="" loading="lazy"></a>
+            <% } %>
+          </div>
+          <div class="slide-text">
+            <div>
+              <p class="work-where"><%= p.year %>, <%= where(p) %></p>
+              <h3><a href="/projects/<%= p.slug %>"><%= p.title %></a></h3>
+              <ul class="sides" aria-label="Parts I built">
+                <% for (const s of p.sides) { %><li class="side side-<%= s %>"><%= sideNames[s] %></li><% } %>
+              </ul>
+            </div>
+            <div>
+              <p><%= short(p.summary, 230) %></p>
+              <p class="work-result"><strong>Result:</strong> <%= p.result %></p>
+              <ul class="tools" aria-label="Tools">
+                <% for (const t of p.tools) { %><li><%= t %></li><% } %>
+              </ul>
+              <p class="work-links">
+                <a class="btn btn-small" href="/projects/<%= p.slug %>">Read the case study</a>
+                <% for (const [label, url] of p.links) { %>
+                  <a class="btn btn-small btn-ghost" href="<%= url %>" target="_blank" rel="noopener"><%= label %></a>
+                <% } %>
+              </p>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+      <div class="slider-nav">
+        <button type="button" class="slider-btn" id="slide-prev" aria-label="Previous project">‹</button>
+        <div class="slider-dots" id="slider-dots">
+          <% featured.forEach((p, i) => { %><button type="button" aria-label="Show <%= p.title %>" data-go="<%= i %>"></button><% }) %>
+        </div>
+        <button type="button" class="slider-btn" id="slide-next" aria-label="Next project">›</button>
+      </div>
+    </div>
+
+    <% if (more.length) { %>
+    <h3 class="subhead">School projects</h3>
+    <div class="mini-grid">
+      <% for (const p of more) { %>
+      <a class="mini" href="/projects/<%= p.slug %>" data-sides="<%= p.sides.join(' ') %>">
+        <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } %>
+        <span class="mini-title"><%= p.title %></span>
+        <span class="mini-text"><%= p.year %>, <%= where(p).replace('School', 'school').replace(/^school$/, 'school project') %></span>
+      </a>
+      <% } %>
+    </div>
+    <% } %>
+    <p class="empty-filter" id="empty-filter" hidden>No projects with this filter.</p>
+  </div>
+</section>
+
+<section class="section journey-section grid-bg" id="experience" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">02 / my route</p>
+      <h2 id="journey-title">From Delft to Marbella, and next to Breda</h2>
+    </div>
+    <div class="journey">
+      <svg class="route" viewBox="0 0 520 560" role="img" aria-labelledby="route-title">
+        <title id="route-title">My route: Delft, Rotterdam, Marbella, and next Breda</title>
+        <path class="route-line" d="M120 70 C 150 120, 150 150, 150 190 C 160 300, 330 330, 400 470" />
+        <path class="route-next" d="M400 470 C 470 380, 470 260, 330 150" />
+        <g class="stop"><circle cx="120" cy="70" r="9" /><text x="140" y="64">Delft</text><text class="stop-year" x="140" y="84">2023, 2024</text></g>
+        <g class="stop"><circle cx="150" cy="190" r="9" /><text x="170" y="184">Rotterdam</text><text class="stop-year" x="170" y="204">2024 – now</text></g>
+        <g class="stop"><circle cx="400" cy="470" r="9" /><text x="300" y="512">Marbella</text><text class="stop-year" x="300" y="532">Oct 2026 – now</text></g>
+        <g class="stop stop-next"><circle cx="330" cy="150" r="9" /><text x="350" y="144">Breda</text><text class="stop-year" x="350" y="164">Sept 2027, next</text></g>
+      </svg>
+
+      <ol class="timeline">
+        <% for (const job of experience) { %>
+        <li>
+          <p class="tl-when"><%= job.when %></p>
+          <h3><%= job.title %></h3>
+          <p class="tl-org"><%= job.org %>, <%= job.place %></p>
+          <p><%= job.text %></p>
+        </li>
+        <% } %>
+        <li class="tl-next">
+          <p class="tl-when">Sept 2027, next</p>
+          <h3>Applied Data Science &amp; AI</h3>
+          <p class="tl-org">Breda University of Applied Sciences</p>
+          <p>My next step: learning how data and AI really work.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-side">
+      <div class="holo about-photo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini" width="400" height="400" loading="lazy"></div>
+      <p class="about-caption">hologram.load("fabian.webp")</p>
+    </div>
+    <div>
+      <p class="eyebrow">03 / about me</p>
+      <h2 id="about-title">I started at eight, because I wanted to make my own games</h2>
+      <% for (const text of profile.about) { %><p><%= text %></p><% } %>
+      <div class="next-box">
+        <h3>What's next</h3>
+        <p><%= profile.whyNext %></p>
+      </div>
+      <p class="ai-note"><%= profile.ai %></p>
+      <p class="langs"><strong>Languages:</strong> <%= profile.languages.join(', ') %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">04 / skills</p>
+      <h2 id="skills-title">Both sides of a web product</h2>
+      <p>Next to each skill you see the projects where I used it, so you can check it yourself.</p>
+    </div>
+    <div class="skills">
+      <% for (const group of skills) { %>
+      <div class="skill-group">
+        <h3><%= group.group %></h3>
+        <ul>
+          <% for (const item of group.items) { %>
+          <li>
+            <span class="skill-name"><%= item.name %></span>
+            <% if (item.projects.length) { %>
+            <span class="skill-used">Used in
+              <% item.projects.forEach((p, i) => { %><a href="/projects/<%= p.slug %>"><%= p.title %></a><%= i < item.projects.length - 1 ? ', ' : '' %><% }) %>
+            </span>
+            <% } %>
+          </li>
+          <% } %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-bg" id="under-the-hood" aria-labelledby="hood-title">
+  <div class="wrap hood-grid">
+    <div>
+      <p class="eyebrow">05 / under the hood</p>
+      <h2 id="hood-title">This website is a full-stack project too</h2>
+      <p>The pages come from my own Node.js server. Projects, messages and visit counts are in a SQLite database, and I edit my projects in an admin page with a login. The code is on <a href="https://github.com/Gilamby/website-portefolio" target="_blank" rel="noopener">GitHub</a>, with tests that run in GitHub Actions on every change.</p>
+      <% if (isStatic) { %><p class="api-note">You are looking at the GitHub Pages version: every day GitHub Actions runs the tests, starts my server, saves all pages and API answers as files, and publishes them. So the panel on the right shows a real answer of my server, from the last build.</p><% } %>
+      <ol class="stack" aria-label="How a request travels">
+        <li><strong>Browser</strong><span>HTML, CSS, JavaScript</span></li>
+        <li><strong>Express</strong><span>routes, API, login, security headers</span></li>
+        <li><strong>SQLite</strong><span>projects, messages, visits</span></li>
+        <li><strong>GitHub API</strong><span>my repos and commits, cached</span></li>
+      </ol>
+    </div>
+
+    <section class="api" aria-labelledby="api-title">
+      <div class="api-head">
+        <h3 id="api-title">Try my back-end</h3>
+        <p>Pick a route and send a real request to this server.</p>
+      </div>
+      <form class="api-form" id="api-form" action="/api/projects" method="get">
+        <label for="api-route" class="visually-hidden">Route</label>
+        <span class="api-method">GET</span>
+        <select id="api-route" name="route">
+          <option value="/api/projects">/api/projects</option>
+          <option value="/api/projects?side=back">/api/projects?side=back</option>
+          <option value="/api/projects/rumbopilot">/api/projects/rumbopilot</option>
+          <option value="/api/stats">/api/stats</option>
+          <option value="/api/github">/api/github</option>
+          <option value="/api/health">/api/health</option>
+        </select>
+        <button type="submit" class="btn btn-small">Send</button>
+      </form>
+      <p class="api-status" id="api-status" aria-live="polite">Example answer of <code>/api/projects</code></p>
+      <pre class="api-out" id="api-out" tabindex="0"><code><%= preview %></code></pre>
+    </section>
+  </div>
+</section>
+
+<section class="section section-alt" id="data" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">data</p>
+      <h2 id="data-title">This site in numbers</h2>
+      <p><%= isStatic ? 'Numbers from my database and the GitHub API, made at the last build. The data page shows the charts.' : 'The server counts page views without cookies and without saving IP addresses. The data page shows the charts.' %></p>
+    </div>
+    <div class="tiles">
+      <% if (!isStatic) { %>
+      <div class="tile">
+        <p class="tile-number"><%= stats.total %></p>
+        <p class="tile-label">page views in the last 30 days</p>
+      </div>
+      <% } %>
+      <div class="tile">
+        <p class="tile-number"><%= projectCount %></p>
+        <p class="tile-label">projects in the database</p>
+      </div>
+      <% if (!isStatic) { %>
+      <div class="tile">
+        <% const views = stats.device.phone + stats.device.computer; %>
+        <p class="tile-number"><%= views ? Math.round(stats.device.phone / views * 100) + '%' : '–' %></p>
+        <p class="tile-label">of visits on a phone</p>
+      </div>
+      <% } else { %>
+      <div class="tile">
+        <p class="tile-number"><%= skills.reduce((n, g) => n + g.items.length, 0) %></p>
+        <p class="tile-label">skills, each linked to a project</p>
+      </div>
+      <div class="tile">
+        <p class="tile-number">6</p>
+        <p class="tile-label">planets in my universe</p>
+      </div>
+      <% } %>
+    </div>
+    <div class="data-row">
+      <a class="btn btn-dark" href="/data">Open the data page</a>
+    </div>
+
+    <div class="commits">
+      <h3>Latest public commits on GitHub</h3>
+      <ul id="commits" aria-live="polite">
+        <li class="muted">Loading from the GitHub API…</li>
+      </ul>
+      <noscript><p><a href="<%= contact.github %>">See my GitHub profile</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">06 / contact</p>
+      <h2 id="contact-title">Let's talk</h2>
+      <p>Questions about a project, an internship or my application? Send me a message. It goes straight into my own database.</p>
+      <ul class="contact-list">
+        <li><span>Email</span> <a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
+        <li><span>Work</span> <a href="mailto:<%= contact.workEmail %>"><%= contact.workEmail %></a></li>
+        <li><span>Phone</span> <a href="tel:<%= contact.phone.replace(/\s/g, '') %>"><%= contact.phone %></a></li>
+        <li><span>LinkedIn</span> <a href="<%= contact.linkedin %>" target="_blank" rel="noopener">fabian-corsalini</a></li>
+        <li><span>GitHub</span> <a href="<%= contact.github %>" target="_blank" rel="noopener">Gilamby</a></li>
+      </ul>
+    </div>
+
+    <% if (isStatic) { %>
+    <div class="contact-form">
+      <h3>Email me</h3>
+      <p>This version of my site runs on GitHub Pages, without my server, so the contact form is off here. Email me directly and I'll answer soon.</p>
+      <a class="btn" href="mailto:<%= contact.email %>?subject=Hello%20Fabian">Write an email</a>
+    </div>
+    <% } else { %>
+    <form class="contact-form" id="contact-form" action="/api/contact" method="post" novalidate>
+      <% if (sent === '1') { %><p class="form-ok" role="status">Thank you! Your message was sent.</p><% } %>
+      <% if (sent === '0') { %><p class="form-error" role="alert">Something was missing. Please check the form.</p><% } %>
+      <p class="form-ok" id="form-ok" role="status" hidden>Thank you! Your message was sent. I will answer soon.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80">
+      <p class="field-error" id="name-error"></p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+      <p class="field-error" id="email-error"></p>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required minlength="10" maxlength="3000"></textarea>
+      <p class="field-error" id="message-error"></p>
+
+      <!-- spam trap: people never see this field -->
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn">Send message</button>
+    </form>
+    <% } %>
+  </div>
+</section>
+
+</main>
+<%- include('partials/footer', { scripts: ['/js/vortex.js', '/js/home.js'], modules: ['/js/app.js'] }) %>

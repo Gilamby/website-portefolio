@@ -1,0 +1,50 @@
+<%- include('../partials/head', { title: 'Admin', description: 'Admin', bodyClass: 'admin' }) %>
+<main id="main" class="wrap admin-page">
+  <div class="admin-top">
+    <h1>Admin</h1>
+    <form method="post" action="/admin/logout"><button class="btn btn-ghost btn-small" type="submit">Log out</button></form>
+  </div>
+  <% if (saved) { %><p class="form-ok" role="status">Saved: <%= saved %></p><% } %>
+
+  <section id="messages">
+    <h2>Messages (<%= messages.filter(m => !m.is_read).length %> new)</h2>
+    <% if (!messages.length) { %><p class="muted">No messages yet.</p><% } %>
+    <ul class="messages">
+      <% for (const m of messages) { %>
+      <li class="message <%= m.is_read ? '' : 'is-new' %>">
+        <p class="message-head"><strong><%= m.name %></strong> <a href="mailto:<%= m.email %>"><%= m.email %></a> <span class="muted"><%= m.created_at %> UTC</span></p>
+        <p class="message-text"><%= m.message %></p>
+        <div class="message-actions">
+          <% if (!m.is_read) { %>
+          <form method="post" action="/admin/messages/<%= m.id %>/read"><button class="btn btn-small btn-ghost" type="submit">Mark as read</button></form>
+          <% } %>
+          <form method="post" action="/admin/messages/<%= m.id %>/delete"><button class="btn btn-small btn-ghost" type="submit">Delete</button></form>
+        </div>
+      </li>
+      <% } %>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <div class="admin-top">
+      <h2>Projects</h2>
+      <a class="btn btn-small" href="/admin/projects/new">New project</a>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>Order</th><th>Title</th><th>Year</th><th>Type</th><th>On top</th><th></th></tr></thead>
+      <tbody>
+        <% for (const p of projects) { %>
+        <tr>
+          <td><%= p.sort_order %></td>
+          <td><a href="/projects/<%= p.slug %>"><%= p.title %></a></td>
+          <td><%= p.year %></td>
+          <td><%= p.kind %></td>
+          <td><%= p.featured ? 'Yes' : 'No' %></td>
+          <td><a href="/admin/projects/<%= p.id %>">Edit</a></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </section>
+</main>
+<%- include('../partials/footer') %>
