@@ -69,6 +69,12 @@ function createApp() {
   // three.js for the 3D universe on the home page
   app.use('/vendor', express.static(path.join(__dirname, '..', 'node_modules', 'three', 'build'), { maxAge: isProduction ? '30d' : 0 }));
 
+  app.get('/vendor/addons/:folder/:file', (req, res) => {
+    const code = require('./vendor').readAddon(`${req.params.folder}/${req.params.file}`);
+    if (!code) return res.status(404).send('Not found');
+    res.type('application/javascript').send(code);
+  });
+
   // the old 3D portfolio still lives at /3d. It uses the same images.
   app.use('/3d/img', express.static(path.join(__dirname, '..', 'public', 'img')));
   app.get('/3d/Fabian-Corsalini-CV.pdf', (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'Fabian-Corsalini-CV.pdf')));

@@ -5,6 +5,11 @@
 // All textures are drawn by code on a <canvas>, so there are no image files.
 
 import * as THREE from '/vendor/three.module.min.js';
+import { EffectComposer } from '/vendor/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from '/vendor/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '/vendor/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '/vendor/addons/postprocessing/OutputPass.js';
+import { Lensflare, LensflareElement } from '/vendor/addons/objects/Lensflare.js';
 
 // ── small helpers ──
 
@@ -18,7 +23,7 @@ function animate(seconds, fn) {
         const start = performance.now();
         function step(now) {
             const t = Math.min((now - start) / (seconds * 1000), 1);
-            fn(easeInOut(t));
+            fn(Math.min(1, Math.max(0, easeInOut(t))));
             if (t < 1) requestAnimationFrame(step);
             else resolve();
         }
@@ -281,6 +286,13 @@ export class Universe {
         this.camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
         this.target = HOME_TARGET.clone();
 
+        // bloom: bright things (the sun, the black hole, the air of the planets) give a soft glow
+        this.composer = new EffectComposer(this.renderer);
+        this.composer.addPass(new RenderPass(this.scene, this.camera));
+        this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.4, 0.75);
+        this.composer.addPass(this.bloom);
+        this.composer.addPass(new OutputPass());
+
         this.buildSky();
         this.buildHomePlanet();
         this.buildChapters();
@@ -309,9 +321,29 @@ export class Universe {
     buildSky() {
         // one strong sun from the side gives every planet a day side and a night side
         this.scene.add(new THREE.AmbientLight(0x223355, 0.35));
+        const sunPosition = new THREE.Vector3(-260, 120, -200);
+        // the light comes from the front left, so we see the day side of the planets
         const sun = new THREE.DirectionalLight(0xfff4e6, 3.2);
-        sun.position.set(-60, 30, 25);
+        sun.position.set(-120, 60, 80);
         this.scene.add(sun);
+        const rim = new THREE.DirectionalLight(0x6fa8ff, 0.8);       // a cool light from the back right
+        rim.position.set(120, 20, -120);
+        this.scene.add(rim);
+
+        // the sun itself, far away, with a lens flare like a real camera
+        const star = new THREE.Mesh(new THREE.SphereGeometry(7, 32, 16), new THREE.MeshBasicMaterial({ color: 0xfff6e8 }));
+        star.position.copy(sunPosition);
+        this.scene.add(star);
+        const corona = glowSprite('rgba(255, 220, 170, 0.9)', 70, 0.6);
+        corona.position.copy(sunPosition);
+        this.scene.add(corona);
+        const flare = new Lensflare();
+        flare.addElement(new LensflareElement(glowTexture('rgba(255, 240, 220, 1)'), 300, 0, new THREE.Color(0xfff0dd)));
+        flare.addElement(new LensflareElement(glowTexture('rgba(140, 180, 255, 0.6)'), 70, 0.4));
+        flare.addElement(new LensflareElement(glowTexture('rgba(255, 200, 140, 0.5)'), 110, 0.65));
+        flare.addElement(new LensflareElement(glowTexture('rgba(120, 220, 255, 0.4)'), 50, 0.9));
+        flare.position.copy(sunPosition);
+        this.scene.add(flare);
 
         // stars
         const amount = 3500;
@@ -331,9 +363,9 @@ export class Universe {
         this.scene.add(this.stars);
 
         // soft clouds of light far away, like the milky way
-        const clouds = [['rgba(60, 90, 170, 0.35)', -120, 60, -260, 300], ['rgba(40, 120, 160, 0.22)', 150, 30, -300, 260], ['rgba(200, 150, 90, 0.12)', 40, 120, -320, 220]];
+        const clouds = [['rgba(60, 90, 170, 0.22)', -120, 60, -260, 300], ['rgba(40, 120, 160, 0.14)', 150, 30, -300, 260], ['rgba(200, 150, 90, 0.08)', 40, 120, -320, 220]];
         for (const [c, x, y, z, size] of clouds) {
-            const cloud = glowSprite(c, size, 0.9);
+            const cloud = glowSprite(c, size, 0.5);
             cloud.position.set(x, y, z);
             this.scene.add(cloud);
         }
@@ -559,6 +591,7 @@ export class Universe {
         const width = this.stage.clientWidth;
         const height = this.stage.clientHeight;
         this.renderer.setSize(width, height, false);
+        this.composer.setSize(width, height);
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
 
@@ -629,6 +662,29 @@ export class Universe {
 
     arrive() {
         if (this.still) return;
+        this.flyIn();
+        setTimeout(() => this.impact(), 3600);
+    }
+
+    // the camera comes from far away, through the asteroid belt, to the start position
+    async flyIn() {
+        this.flying = true;
+        const home = this.homePosition();
+        const path = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(60, 40, 260),
+            new THREE.Vector3(30, 22, 120),
+            new THREE.Vector3(8, 12, 70),
+            home.clone()
+        ]);
+        const fromTarget = new THREE.Vector3(-20, 10, -60);
+        await animate(4, k => {
+            this.camera.position.copy(path.getPoint(k));
+            this.target.lerpVectors(fromTarget, HOME_TARGET, k);
+        });
+        this.flying = false;
+    }
+
+    impact() {
         const flash = glowSprite('rgba(220, 230, 255, 1)', 1, 1);
         flash.position.set(0, -4, 2);
         this.scene.add(flash);
@@ -683,7 +739,7 @@ export class Universe {
             const seconds = Math.min((now - this.last) / 1000, 0.05);
             this.last = now;
             this.update(seconds, now / 1000);
-            this.renderer.render(this.scene, this.camera);
+            this.composer.render();
             this.placeLabels();
             requestAnimationFrame(frame);
         };

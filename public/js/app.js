@@ -39,7 +39,7 @@ async function enter() {
     try { sessionStorage.setItem('gilamby-entered', '1'); } catch (e) { /* no storage */ }
     window.scrollTo(0, 0);
     startUniverse();
-    if (universe) setTimeout(() => universe.arrive(), 300);
+    if (universe) universe.arrive();
     portal.classList.add('is-done');
     await wait(900);
     portal.hidden = true;
