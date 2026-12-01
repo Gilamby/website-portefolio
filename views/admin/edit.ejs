@@ -1,0 +1,74 @@
+<%- include('../partials/head', { title: isNew ? 'New project' : 'Edit ' + project.title, description: 'Admin', bodyClass: 'admin' }) %>
+<%
+  const details = typeof project.details === 'string' ? project.details : JSON.stringify(project.details, null, 2);
+  const links = project.links.map(l => l.join(' | ')).join('\n');
+%>
+<main id="main" class="wrap admin-page">
+  <p class="back-link"><a href="/admin">Back to admin</a></p>
+  <h1><%= isNew ? 'New project' : 'Edit ' + project.title %></h1>
+
+  <% if (errors.length) { %>
+  <div class="form-error" role="alert">
+    <p>Please fix this:</p>
+    <ul><% for (const e of errors) { %><li><%= e %></li><% } %></ul>
+  </div>
+  <% } %>
+
+  <form method="post" action="<%= isNew ? '/admin/projects/new' : '/admin/projects/' + project.id %>" class="edit-form">
+    <div class="field-row">
+      <div><label for="title">Title</label><input id="title" name="title" value="<%= project.title %>" required></div>
+      <div><label for="slug">Slug (part of the URL)</label><input id="slug" name="slug" value="<%= project.slug %>" required pattern="[a-z0-9-]{2,40}"></div>
+    </div>
+    <div class="field-row">
+      <div><label for="year">Year</label><input id="year" name="year" value="<%= project.year %>"></div>
+      <div><label for="tag">Tag (where and what)</label><input id="tag" name="tag" value="<%= project.tag %>"></div>
+      <div><label for="sort_order">Order (low comes first)</label><input id="sort_order" name="sort_order" type="number" value="<%= project.sort_order %>"></div>
+    </div>
+
+    <fieldset>
+      <legend>Type</legend>
+      <label class="inline"><input type="radio" name="kind" value="work" <%= project.kind !== 'school' ? 'checked' : '' %>> Work</label>
+      <label class="inline"><input type="radio" name="kind" value="school" <%= project.kind === 'school' ? 'checked' : '' %>> School</label>
+      <label class="inline"><input type="checkbox" name="featured" value="1" <%= project.featured ? 'checked' : '' %>> Show as a big card on top</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Parts I built</legend>
+      <label class="inline"><input type="checkbox" name="side_front" value="1" <%= project.sides.includes('front') ? 'checked' : '' %>> Front-end</label>
+      <label class="inline"><input type="checkbox" name="side_back" value="1" <%= project.sides.includes('back') ? 'checked' : '' %>> Back-end</label>
+      <label class="inline"><input type="checkbox" name="side_design" value="1" <%= project.sides.includes('design') ? 'checked' : '' %>> Design</label>
+    </fieldset>
+
+    <label for="summary">Summary</label>
+    <textarea id="summary" name="summary" rows="4"><%= project.summary %></textarea>
+
+    <div class="field-row">
+      <div><label for="role">My role</label><input id="role" name="role" value="<%= project.role %>"></div>
+      <div><label for="image">Image (for example /img/qrcodex-site-1.jpg)</label><input id="image" name="image" value="<%= project.image || '' %>"></div>
+    </div>
+
+    <label for="result">Result</label>
+    <textarea id="result" name="result" rows="2"><%= project.result %></textarea>
+
+    <label for="tools">Tools, separated by commas</label>
+    <input id="tools" name="tools" value="<%= project.tools.join(', ') %>">
+
+    <label for="links">Links, one per line: Text | https://address</label>
+    <textarea id="links" name="links" rows="3"><%= links %></textarea>
+
+    <label for="details">Case study (JSON: lead, status, facts, sections, features, steps, stats, quote, gallery)</label>
+    <textarea id="details" name="details" rows="16" class="code" spellcheck="false"><%= details %></textarea>
+
+    <div class="edit-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn btn-ghost" href="/admin">Cancel</a>
+    </div>
+  </form>
+
+  <% if (!isNew) { %>
+  <form method="post" action="/admin/projects/<%= project.id %>/delete" class="delete-form">
+    <button class="btn btn-ghost btn-small" type="submit">Delete this project</button>
+  </form>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

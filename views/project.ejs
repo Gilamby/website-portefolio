@@ -1,0 +1,120 @@
+<%- include('partials/head', {
+  title: project.title + ', a project by Fabian Corsalini',
+  description: project.summary
+}) %>
+<%
+  const d = project.details || {};
+  const sideNames = { front: 'Front-end', back: 'Back-end', design: 'Design' };
+%>
+<main id="main">
+
+<section class="case-hero">
+  <div class="wrap">
+    <p class="back-link"><a href="/#journey">Back to my journey</a></p>
+    <h1><%= project.title %></h1>
+    <p class="case-lead"><%= d.lead || project.summary %></p>
+    <% if (d.status) { %><p class="case-status"><%= d.status %></p><% } %>
+
+    <dl class="facts">
+      <% for (const [label, value] of (d.facts || [])) { %>
+      <div><dt><%= label %></dt><dd><%= value %></dd></div>
+      <% } %>
+      <div><dt>Parts I built</dt><dd><%= project.sides.map(s => sideNames[s]).join(', ') %></dd></div>
+    </dl>
+
+    <% if (project.links.length) { %>
+    <p class="case-links">
+      <% for (const [label, url] of project.links) { %>
+        <a class="btn btn-small" href="<%= url %>" target="_blank" rel="noopener"><%= label %></a>
+      <% } %>
+    </p>
+    <% } %>
+  </div>
+</section>
+
+<div class="wrap case-body">
+  <article class="case-main">
+    <% if (project.image) { %>
+      <img class="case-cover" src="<%= project.image %>" alt="Screenshot of <%= project.title %>">
+    <% } %>
+
+    <h2>Summary</h2>
+    <p><%= project.summary %></p>
+
+    <% for (const [title, text] of (d.sections || [])) { %>
+      <h2><%= title %></h2>
+      <p><%= text %></p>
+    <% } %>
+
+    <% if (d.features && d.features.length) { %>
+      <h2>What it does</h2>
+      <ul class="features">
+        <% for (const f of d.features) { %><li><%= f %></li><% } %>
+      </ul>
+    <% } %>
+
+    <% if (d.steps && d.steps.length) { %>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <% for (const [title, text, img] of d.steps) { %>
+        <li>
+          <h3><%= title %></h3>
+          <p><%= text %></p>
+          <% if (img) { %><img src="<%= img %>" alt="<%= title %>" loading="lazy"><% } %>
+        </li>
+        <% } %>
+      </ol>
+    <% } %>
+
+    <% if (d.stats && d.stats.length) { %>
+      <div class="tiles tiles-small">
+        <% for (const [number, label] of d.stats) { %>
+        <div class="tile"><p class="tile-number"><%= number %></p><p class="tile-label"><%= label %></p></div>
+        <% } %>
+      </div>
+    <% } %>
+
+    <% if (d.quote) { %>
+      <blockquote class="quote">
+        <p><%= d.quote[0] %></p>
+        <footer><%= d.quote[1] %></footer>
+      </blockquote>
+    <% } %>
+
+    <% if (d.gallery && d.gallery.length) { %>
+      <h2>Screens</h2>
+      <div class="gallery">
+        <% for (const [img, caption] of d.gallery) { %>
+        <figure>
+          <a href="<%= img %>" target="_blank" rel="noopener"><img src="<%= img %>" alt="<%= caption %>" loading="lazy"></a>
+          <figcaption><%= caption %></figcaption>
+        </figure>
+        <% } %>
+      </div>
+    <% } %>
+  </article>
+
+  <aside class="case-side">
+    <h2>My role</h2>
+    <p><%= project.role %></p>
+    <h2>Result</h2>
+    <p><%= project.result %></p>
+    <h2>Tools</h2>
+    <ul class="tools">
+      <% for (const t of project.tools) { %><li><%= t %></li><% } %>
+    </ul>
+    <p class="api-hint">This page is built from <a href="/api/projects<%= isStatic ? '-' : '/' %><%= project.slug %><%= isStatic ? '.json' : '' %>"><code>/api/projects/<%= project.slug %></code></a></p>
+  </aside>
+</div>
+
+<section class="next-project">
+  <div class="wrap">
+    <a href="/projects/<%= next.slug %>">
+      <span>Next project</span>
+      <strong><%= next.title %></strong>
+    </a>
+  </div>
+</section>
+
+</main>
+<%- include('partials/footer') %>

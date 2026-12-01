@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"<%- isStatic ? ' class="static-site"' : '' %>>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <link rel="canonical" href="<%= siteUrl + pagePath %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gilamby">
+  <meta property="og:url" content="<%= siteUrl + pagePath %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:image" content="<%= siteUrl %>/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <% if (pagePath === '/') { %>
+  <!-- tells Google who this site is about, so "Gilamby" and my name find this page -->
+  <script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'Gilamby', alternateName: ['gilamby.com', 'Fabian Corsalini portfolio'], url: siteUrl + '/' },
+      { '@type': 'Person', name: 'Fabian Corsalini', alternateName: 'Gilamby', url: siteUrl + '/',
+        image: siteUrl + '/img/fabian-photo.webp', jobTitle: 'Full-stack developer',
+        address: { '@type': 'PostalAddress', addressLocality: 'Delft', addressCountry: 'NL' },
+        sameAs: ['https://www.linkedin.com/in/fabian-corsalini-731a583b5', 'https://github.com/Gilamby'] }
+    ]
+  }).replace(/</g, '\\u003c') %></script>
+  <% } %>
+  <meta name="theme-color" content="#101a24">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/favicon-180.png">
+  <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/early.js"></script>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">
+      <img src="/img/logo.webp" alt="" width="34" height="34">
+      <span>Fabian Corsalini</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#journey">Journey</a></li>
+        <li><a href="/#y2027">Why BUas</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/data">Data</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="/Fabian-Corsalini-CV.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
+</header>

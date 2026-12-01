@@ -1,0 +1,323 @@
+<%- include('partials/head', {
+  title: 'Gilamby | Fabian Corsalini, full-stack developer',
+  description: 'Gilamby is the portfolio of Fabian Corsalini (18), full-stack developer from Delft. Projects with a front-end and a back-end: QR-Codex, RumboPilot, OptimaSys Facturen and more.',
+  bodyClass: 'home'
+}) %>
+<%
+    // ── helpers for this page ──
+    const sideNames = { front: 'Front-end', back: 'Back-end', design: 'Design' };
+    const short = (text, max) => text && text.length > max ? text.slice(0, text.lastIndexOf(' ', max)) + '…' : text;
+    const where = p => p.tag ? p.tag.split(' · ')[0] : '';
+    const all = featured.concat(more);
+    const preview = JSON.stringify({
+        count: all.length,
+        projects: featured.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, year: p.year, sides: p.sides, url: '/projects/' + p.slug }))
+    }, null, 2);
+%>
+<main id="main">
+
+<!-- ── 1. the title screen ── -->
+<section class="title-screen" id="title" aria-labelledby="hero-name">
+    <video class="bg-video" src="/video/earth.mp4" poster="/video/earth.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="wrap title-inner">
+        <p class="title-kicker">Hi, I'm Fabian. Online I go by Gilamby.</p>
+        <h1 id="hero-name" class="title-name">Fabian <span>Corsalini</span></h1>
+        <p class="title-motto">I'm a dreamer. I believe everything is possible, so I build it.</p>
+        <p class="title-who">Full-stack developer from Delft, 18. I build the screen people use and the server behind it. Right now I do that for real customers in Marbella.</p>
+        <div class="title-buttons">
+            <a class="btn start-btn" id="start-btn" href="#journey" role="button">Start</a>
+            <a class="btn btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">Download my CV</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── 2. the portal (only drawn by JavaScript) ── -->
+<div class="portal" id="portal" hidden aria-hidden="true">
+    <video class="portal-video" id="portal-ring" src="/video/portal.mp4" muted playsinline preload="auto"></video>
+    <video class="portal-video" id="portal-warp" src="/video/warp.mp4" muted playsinline preload="auto"></video>
+    <div class="portal-white" id="portal-white"></div>
+    <p class="portal-text" id="portal-text"></p>
+</div>
+
+<!-- ── 3. arrived: the journey from 2016 to 2027, one scene per year ── -->
+<section class="system scene" id="system" aria-labelledby="system-title">
+    <video class="bg-video" src="/video/nebula.mp4" poster="/video/nebula.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="arrival" id="arrival" src="/video/flare.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="wrap system-inner">
+        <p class="eyebrow">my journey</p>
+        <h2 id="system-title" class="system-title">From a dream at eight to Breda in 2027</h2>
+        <p class="system-lead">Every year I turned a dream into something real. Scroll through my journey: what I built, for whom, and what I learned. It ends with my next dream: <%= buas.title %>.</p>
+        <div class="system-actions">
+            <a class="btn" href="#y2016">Start the journey</a>
+            <a class="btn btn-ghost" href="#y2027">Why BUas</a>
+            <button type="button" class="replay" id="replay">replay intro</button>
+        </div>
+    </div>
+</section>
+
+<!-- the years on the side: shows where you are in the journey -->
+<nav class="year-rail" id="year-rail" aria-label="Years">
+    <ol>
+        <% for (const y of journey) { %><li><a href="#<%= y.id %>" data-year="<%= y.id %>"><%= y.year %></a></li><% } %>
+        <li><a href="#y2027" data-year="y2027" class="rail-next">2027</a></li>
+    </ol>
+</nav>
+
+<div id="journey">
+<% journey.forEach((y, i) => { %>
+<section class="scene year-scene <%= i % 2 ? 'scene-flip' : '' %>" id="<%= y.id %>" aria-labelledby="<%= y.id %>-title">
+    <video class="section-video" src="/video/<%= y.video %>.mp4" poster="/video/<%= y.video %>.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="wrap scene-inner">
+        <header class="year-head">
+            <p class="year-big" aria-hidden="true"><%= y.year %></p>
+            <p class="year-meta"><%= y.year %>, <%= y.age %>, <%= y.place %></p>
+            <h2 id="<%= y.id %>-title"><%= y.title %></h2>
+        </header>
+
+        <div class="story">
+            <div class="story-part"><h3>The situation</h3><p><%= y.context %></p></div>
+            <div class="story-part"><h3>What I did</h3><p><%= y.did %></p></div>
+            <div class="story-part story-result"><h3>Result</h3><p><%= y.result %></p></div>
+            <div class="story-part"><h3>What I learned</h3><ul><% for (const l of y.learned) { %><li><%= l %></li><% } %></ul></div>
+        </div>
+
+        <% const list = y.projects.map(slug => bySlug[slug]).filter(Boolean); %>
+        <% if (list.length) { %>
+        <div class="year-projects <%= list.length === 1 ? 'one' : '' %>">
+            <% for (const p of list) { %>
+            <a class="year-project" href="/projects/<%= p.slug %>">
+                <div class="yp-pic">
+                    <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><%- include('partials/shot', { p }) %><% } %>
+                </div>
+                <div class="yp-text">
+                    <strong><%= p.title %></strong>
+                    <span><%= short(p.summary, 120) %></span>
+                    <ul class="sides" aria-label="Parts I built"><% for (const s of p.sides) { %><li class="side side-<%= s %>"><%= sideNames[s] %></li><% } %></ul>
+                    <em>Read the case study</em>
+                </div>
+            </a>
+            <% } %>
+        </div>
+        <% } %>
+    </div>
+</section>
+<% }) %>
+
+<!-- 2027: the next dream -->
+<section class="scene year-scene buas-scene" id="y2027" aria-labelledby="y2027-title">
+    <video class="section-video" src="/video/nebula.mp4" poster="/video/nebula.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="wrap scene-inner">
+        <header class="year-head">
+            <p class="year-big year-next" aria-hidden="true">2027</p>
+            <p class="year-meta">2027, age 19, Breda</p>
+            <h2 id="y2027-title"><%= buas.title %></h2>
+            <p class="buas-lead"><%= buas.lead %></p>
+        </header>
+
+        <div class="why-grid">
+            <% buas.why.forEach(([title, text]) => { %>
+            <article class="why-card">
+                <h3><%= title %></h3>
+                <p><%= text %></p>
+            </article>
+            <% }) %>
+        </div>
+
+        <div class="bring-learn">
+            <div class="hud bl-box">
+                <h3>What I already bring</h3>
+                <ul><% for (const item of buas.bring) { %><li><%= item %></li><% } %></ul>
+            </div>
+            <div class="hud bl-box">
+                <h3>What I want to learn at BUas</h3>
+                <ul><% for (const item of buas.learn) { %><li><%= item %></li><% } %></ul>
+            </div>
+        </div>
+
+        <div class="fighter">
+            <div>
+                <div class="holo fighter-photo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini" loading="lazy"></div>
+                <h3 class="fighter-title">I'm a fighter</h3>
+            </div>
+            <div class="fighter-text">
+                <% for (const text of buas.fighter) { %><p><%= text %></p><% } %>
+                <p class="ai-note"><%= profile.ai %></p>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<section class="section section-alt" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">04 / skills</p>
+      <h2 id="skills-title">Both sides of a web product</h2>
+      <p>Next to each skill you see the projects where I used it, so you can check it yourself.</p>
+    </div>
+    <div class="skills">
+      <% for (const group of skills) { %>
+      <div class="skill-group">
+        <h3><%= group.group %></h3>
+        <ul>
+          <% for (const item of group.items) { %>
+          <li>
+            <span class="skill-name"><%= item.name %></span>
+            <% if (item.projects.length) { %>
+            <span class="skill-used">Used in
+              <% item.projects.forEach((p, i) => { %><a href="/projects/<%= p.slug %>"><%= p.title %></a><%= i < item.projects.length - 1 ? ', ' : '' %><% }) %>
+            </span>
+            <% } %>
+          </li>
+          <% } %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-bg has-video hood-section" id="under-the-hood" aria-labelledby="hood-title">
+  <video class="section-video" src="/video/globe.mp4" poster="/video/globe.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap hood-grid">
+    <div>
+      <p class="eyebrow">05 / under the hood</p>
+      <h2 id="hood-title">This website is a full-stack project too</h2>
+      <p>The pages come from my own Node.js server. Projects, messages and visit counts are in a SQLite database, and I edit my projects in an admin page with a login. The code is on <a href="https://github.com/Gilamby/website-portefolio" target="_blank" rel="noopener">GitHub</a>, with tests that run in GitHub Actions on every change.</p>
+      <% if (isStatic) { %><p class="api-note">You are looking at the GitHub Pages version: every day GitHub Actions runs the tests, starts my server, saves all pages and API answers as files, and publishes them. So the panel on the right shows a real answer of my server, from the last build.</p><% } %>
+      <ol class="stack" aria-label="How a request travels">
+        <li><strong>Browser</strong><span>HTML, CSS, JavaScript</span></li>
+        <li><strong>Express</strong><span>routes, API, login, security headers</span></li>
+        <li><strong>SQLite</strong><span>projects, messages, visits</span></li>
+        <li><strong>GitHub API</strong><span>my repos and commits, cached</span></li>
+      </ol>
+    </div>
+
+    <section class="api" aria-labelledby="api-title">
+      <div class="api-head">
+        <h3 id="api-title">Try my back-end</h3>
+        <p>Pick a route and send a real request to this server.</p>
+      </div>
+      <form class="api-form" id="api-form" action="/api/projects" method="get">
+        <label for="api-route" class="visually-hidden">Route</label>
+        <span class="api-method">GET</span>
+        <select id="api-route" name="route">
+          <option value="/api/projects">/api/projects</option>
+          <option value="/api/projects?side=back">/api/projects?side=back</option>
+          <option value="/api/projects/rumbopilot">/api/projects/rumbopilot</option>
+          <option value="/api/stats">/api/stats</option>
+          <option value="/api/github">/api/github</option>
+          <option value="/api/health">/api/health</option>
+        </select>
+        <button type="submit" class="btn btn-small">Send</button>
+      </form>
+      <p class="api-status" id="api-status" aria-live="polite">Example answer of <code>/api/projects</code></p>
+      <pre class="api-out" id="api-out" tabindex="0"><code><%= preview %></code></pre>
+    </section>
+  </div>
+</section>
+
+<section class="section section-alt" id="data" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">data</p>
+      <h2 id="data-title">This site in numbers</h2>
+      <p><%= isStatic ? 'Numbers from my database and the GitHub API, made at the last build. The data page shows the charts.' : 'The server counts page views without cookies and without saving IP addresses. The data page shows the charts.' %></p>
+    </div>
+    <div class="tiles">
+      <% if (!isStatic) { %>
+      <div class="tile">
+        <p class="tile-number"><%= stats.total %></p>
+        <p class="tile-label">page views in the last 30 days</p>
+      </div>
+      <% } %>
+      <div class="tile">
+        <p class="tile-number"><%= projectCount %></p>
+        <p class="tile-label">projects in the database</p>
+      </div>
+      <% if (!isStatic) { %>
+      <div class="tile">
+        <% const views = stats.device.phone + stats.device.computer; %>
+        <p class="tile-number"><%= views ? Math.round(stats.device.phone / views * 100) + '%' : '–' %></p>
+        <p class="tile-label">of visits on a phone</p>
+      </div>
+      <% } else { %>
+      <div class="tile">
+        <p class="tile-number"><%= skills.reduce((n, g) => n + g.items.length, 0) %></p>
+        <p class="tile-label">skills, each linked to a project</p>
+      </div>
+      <div class="tile">
+        <p class="tile-number"><%= journey.length + 1 %></p>
+        <p class="tile-label">years in my journey, 2016 to 2027</p>
+      </div>
+      <% } %>
+    </div>
+    <div class="data-row">
+      <a class="btn btn-dark" href="/data">Open the data page</a>
+    </div>
+
+    <div class="commits">
+      <h3>Latest public commits on GitHub</h3>
+      <ul id="commits" aria-live="polite">
+        <li class="muted">Loading from the GitHub API…</li>
+      </ul>
+      <noscript><p><a href="<%= contact.github %>">See my GitHub profile</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section has-video" id="contact" aria-labelledby="contact-title">
+  <video class="section-video" src="/video/nebula-2.mp4" poster="/video/nebula-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">06 / contact</p>
+      <h2 id="contact-title">Got a dream to build?</h2>
+      <p>Questions about a project, an internship or my application? Send me a message. It goes straight into my own database.</p>
+      <ul class="contact-list">
+        <li><span>Email</span> <a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
+        <li><span>Work</span> <a href="mailto:<%= contact.workEmail %>"><%= contact.workEmail %></a></li>
+        <li><span>Phone</span> <a href="tel:<%= contact.phone.replace(/\s/g, '') %>"><%= contact.phone %></a></li>
+        <li><span>LinkedIn</span> <a href="<%= contact.linkedin %>" target="_blank" rel="noopener">fabian-corsalini</a></li>
+        <li><span>GitHub</span> <a href="<%= contact.github %>" target="_blank" rel="noopener">Gilamby</a></li>
+      </ul>
+    </div>
+
+    <% if (isStatic) { %>
+    <div class="contact-form">
+      <h3>Email me</h3>
+      <p>This version of my site runs on GitHub Pages, without my server, so the contact form is off here. Email me directly and I'll answer soon.</p>
+      <a class="btn" href="mailto:<%= contact.email %>?subject=Hello%20Fabian">Write an email</a>
+    </div>
+    <% } else { %>
+    <form class="contact-form" id="contact-form" action="/api/contact" method="post" novalidate>
+      <% if (sent === '1') { %><p class="form-ok" role="status">Thank you! Your message was sent.</p><% } %>
+      <% if (sent === '0') { %><p class="form-error" role="alert">Something was missing. Please check the form.</p><% } %>
+      <p class="form-ok" id="form-ok" role="status" hidden>Thank you! Your message was sent. I will answer soon.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80">
+      <p class="field-error" id="name-error"></p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+      <p class="field-error" id="email-error"></p>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required minlength="10" maxlength="3000"></textarea>
+      <p class="field-error" id="message-error"></p>
+
+      <!-- spam trap: people never see this field -->
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn">Send message</button>
+    </form>
+    <% } %>
+  </div>
+</section>
+
+</main>
+<%- include('partials/footer', { scripts: ['/js/app.js', '/js/home.js'] }) %>
