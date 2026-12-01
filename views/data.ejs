@@ -1,0 +1,53 @@
+<%- include('partials/head', {
+  title: 'Data, Fabian Corsalini',
+  description: 'Live numbers of this website and of my code: page views, the tools I use most and my languages on GitHub.'
+}) %>
+<main id="main" class="wrap data-page">
+  <h1>Data</h1>
+  <p class="lead"><% if (isStatic) { %>This version runs on GitHub Pages, so it cannot count visits. The numbers below come from my database and the GitHub API, saved at the last build (every day).<% } else { %>Live numbers from my own back-end. The server counts page views per day without cookies and without saving IP addresses, and asks the GitHub API which languages I write in. The charts below are drawn in the browser from <a href="/api/stats<%= isStatic ? '.json' : '' %>"><code>/api/stats</code></a> and <a href="/api/github<%= isStatic ? '.json' : '' %>"><code>/api/github</code></a>.<% } %></p>
+
+  <div class="tiles" id="tiles">
+    <% if (!isStatic) { %>
+    <div class="tile"><p class="tile-number" id="t-total">–</p><p class="tile-label">page views, last 30 days</p></div>
+    <div class="tile"><p class="tile-number" id="t-best">–</p><p class="tile-label">most views on one day</p></div>
+    <div class="tile"><p class="tile-number" id="t-phone">–</p><p class="tile-label">of visits on a phone</p></div>
+    <% } else { %>
+    <div class="tile"><p class="tile-number" id="t-projects">–</p><p class="tile-label">projects in my database</p></div>
+    <div class="tile"><p class="tile-number" id="t-tools">–</p><p class="tile-label">different tools in my projects</p></div>
+    <div class="tile"><p class="tile-number" id="t-langs">–</p><p class="tile-label">languages on my GitHub</p></div>
+    <% } %>
+    <div class="tile"><p class="tile-number" id="t-repos">–</p><p class="tile-label">public repositories</p></div>
+  </div>
+
+  <% if (!isStatic) { %>
+  <section class="chart-card" aria-labelledby="c-days-title">
+    <h2 id="c-days-title">Page views per day, last 30 days</h2>
+    <div class="chart" id="chart-days" role="img" aria-label="Bar chart of page views per day">
+      <p class="muted">Loading…</p>
+    </div>
+    <details><summary>Show as a table</summary><div id="table-days"></div></details>
+  </section>
+  <% } %>
+
+  <div class="chart-grid">
+    <% if (!isStatic) { %>
+    <section class="chart-card" aria-labelledby="c-pages-title">
+      <h2 id="c-pages-title">Most viewed pages</h2>
+      <div id="chart-pages"><p class="muted">Loading…</p></div>
+    </section>
+    <% } %>
+
+    <section class="chart-card" aria-labelledby="c-tools-title">
+      <h2 id="c-tools-title">Tools I used most, by number of projects</h2>
+      <div id="chart-tools"><p class="muted">Loading…</p></div>
+    </section>
+  </div>
+
+  <section class="chart-card" aria-labelledby="c-langs-title">
+    <h2 id="c-langs-title">Languages in my public GitHub repositories</h2>
+    <p class="muted small">Share of all code, measured in bytes. Most of my work code is in private company repositories, so this only shows my public projects.</p>
+    <div id="chart-langs"><p class="muted">Loading…</p></div>
+    <p class="muted small" id="langs-updated"></p>
+  </section>
+</main>
+<%- include('partials/footer', { scripts: ['/js/charts.js', '/js/data.js'] }) %>

@@ -1,0 +1,781 @@
+[
+  {
+    "slug": "qrcodex",
+    "title": "QR-Codex",
+    "year": "2026",
+    "tag": "OptimaSys internship · full-stack",
+    "kind": "work",
+    "summary": "A web app where businesses create, manage and track their own QR codes. Print a code once, change where it points whenever you want, and see every scan. I build features on the front-end and the back-end: subscriptions and Stripe payments, scan analytics, business tools, the APIs between the website and the app, and five languages.",
+    "role": "Front-end & back-end developer (intern)",
+    "result": "A commercial SaaS product with paid subscriptions, live in production.",
+    "tools": [
+      "JavaScript",
+      "Node.js",
+      "Stripe",
+      "Payload CMS",
+      "APIs"
+    ],
+    "links": [
+      [
+        "Visit qr-codex.com",
+        "https://qr-codex.com/"
+      ],
+      [
+        "Open the app",
+        "https://my.qr-codex.com/"
+      ]
+    ],
+    "image": "/img/qrcodex-site-1.jpg",
+    "featured": 1,
+    "details": {
+      "lead": "A web app for creating, managing and tracking QR codes, together with its promotional website.",
+      "status": "Real product for real customers",
+      "facts": [
+        [
+          "Role",
+          "Software developer, front-end & back-end"
+        ],
+        [
+          "Company",
+          "OptimaSys, Marbella"
+        ],
+        [
+          "Type",
+          "Internship project"
+        ],
+        [
+          "Period",
+          "Oct 2026 – present"
+        ]
+      ],
+      "sections": [
+        [
+          "The idea",
+          "A normal QR code is fixed forever: once it is printed you cannot change it, and you never see who scanned it. QR-Codex solves both. A business creates one code, prints it on a sign, menu, flyer or business card, and changes the page behind it whenever it wants, while seeing every scan. A “For Sale” sign stays the same, while the page behind it shows a new price, or “Sold”."
+        ]
+      ],
+      "features": [
+        "Subscription and payment system, paid directly on the website with Stripe",
+        "Analytics: how often and where each code is scanned",
+        "Business tools and many QR types: website, Wi-Fi, vCard, menu, WhatsApp, coupon and more",
+        "APIs that connect the promotional website to the app",
+        "Five languages: English, Spanish, Dutch, French and German",
+        "A promotional website with a CMS, so every text, price and image can be edited"
+      ],
+      "steps": [
+        [
+          "Pick a type",
+          "Choose what the QR code should do: open a website, share Wi-Fi, show a menu, start a WhatsApp chat and more.",
+          "/img/cs/qrcodex-app-1.webp"
+        ],
+        [
+          "Fill it in and design it",
+          "Add the content and pick the colours. A live phone preview shows exactly what people will see, and the app checks the contrast so the code always scans.",
+          "/img/cs/qrcodex-app-2.webp"
+        ],
+        [
+          "Print, change, track",
+          "Print it once. Change the content at any time without reprinting, and follow every scan in the analytics.",
+          null
+        ]
+      ],
+      "gallery": [
+        [
+          "/img/qrcodex-site-1.jpg",
+          "qr-codex.com: the promotional website"
+        ],
+        [
+          "/img/cs/qrcodex-site-2.webp",
+          "One tool for every QR code, with a live phone example"
+        ],
+        [
+          "/img/cs/qrcodex-app-1.webp",
+          "The app: choose a QR type with a live phone preview"
+        ],
+        [
+          "/img/cs/qrcodex-app-2.webp",
+          "Design step with colours and a contrast check"
+        ]
+      ]
+    },
+    "sides": "front,back",
+    "sort_order": 1
+  },
+  {
+    "slug": "rumbopilot",
+    "title": "RumboPilot",
+    "year": "2026",
+    "tag": "OptimaSys internship · full-stack",
+    "kind": "work",
+    "sides": "front,back",
+    "summary": "An AI social media management platform for businesses. Plan posts, publish them to 17 apps at once and answer every comment from one shared inbox. I work on the whole stack: the connections to each app, the inbox, scheduling and posting, the security of the back-end and the tests that guard it.",
+    "role": "Full-stack developer (intern)",
+    "result": "Posting and the inbox work through our own direct connections to 17 apps, with every change checked by automated tests before it goes live.",
+    "tools": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "NestJS",
+      "MongoDB",
+      "GitHub Actions",
+      "Playwright"
+    ],
+    "links": [],
+    "image": null,
+    "featured": 1,
+    "details": {
+      "lead": "An AI social media management platform: plan, publish and reply from one place.",
+      "status": "In development, used by real accounts",
+      "facts": [
+        [
+          "Role",
+          "Full-stack developer"
+        ],
+        [
+          "Company",
+          "OptimaSys, Marbella"
+        ],
+        [
+          "Type",
+          "Internship project"
+        ],
+        [
+          "Period",
+          "Oct 2026 – present"
+        ]
+      ],
+      "sections": [
+        [
+          "The idea",
+          "Businesses post on many platforms, and the comments end up in many different places. RumboPilot brings that together: write a post once, choose the apps, publish now or plan it, and answer every reaction in one inbox."
+        ],
+        [
+          "What I built",
+          "Direct connections (OAuth and the official APIs) to apps such as LinkedIn, Bluesky, Mastodon, Discord, Slack, WordPress, Dev.to and Hashnode. A shared inbox that collects comments, shows when an app could not be read and lets you reply from one place. A \"Post now\" option next to scheduling. A new My apps page where every app and integration is connected and checked."
+        ],
+        [
+          "Security and quality",
+          "The back-end only calls public addresses (protection against SSRF), never follows redirects with secret headers and limits the size of every response. Keys only live in environment variables on the server. Every pull request runs a type check, a security scan, back-end tests and a secret scan before it can be merged."
+        ],
+        [
+          "How I work on it",
+          "I build RumboPilot together with an AI coding assistant. I decide what we build, test every change myself in the browser, and ship it through pull requests and CI. Learning to work well with AI, and to check its work, is a big part of why I want to study Data Science & AI."
+        ]
+      ],
+      "features": [
+        "Publishing to 17 apps through our own direct connections",
+        "One shared inbox for comments, with errors shown per app",
+        "Scheduling and \"Post now\"",
+        "Discord bot that brings server replies into the inbox",
+        "Automated tests and CI on every pull request"
+      ],
+      "cover": {
+        "type": "stats",
+        "items": [
+          [
+            "17",
+            "apps connected"
+          ],
+          [
+            "1",
+            "inbox for every comment"
+          ],
+          [
+            "4",
+            "automatic checks on every change"
+          ]
+        ]
+      }
+    },
+    "sort_order": 2
+  },
+  {
+    "slug": "facturen",
+    "title": "OptimaSys Facturen",
+    "year": "2026",
+    "tag": "OptimaSys internship · back-end",
+    "kind": "work",
+    "sides": "back,front",
+    "summary": "One place for the invoices of every OptimaSys product. When Stripe reports a payment, the app creates the invoice with the right number series, emails the PDF to the customer and writes the number back into Stripe. Customers see their own invoices inside the product through a service API.",
+    "role": "Back-end & front-end developer (intern)",
+    "result": "Invoicing for QR-Codex and Flexichat runs automatically, including VAT reports per quarter.",
+    "tools": [
+      "TypeScript",
+      "Node.js",
+      "SQLite",
+      "Stripe webhooks",
+      "Nodemailer"
+    ],
+    "links": [],
+    "image": null,
+    "featured": 1,
+    "details": {
+      "lead": "Automatic invoicing for every OptimaSys product.",
+      "status": "Internal tool in use",
+      "facts": [
+        [
+          "Role",
+          "Developer"
+        ],
+        [
+          "Company",
+          "OptimaSys, Marbella"
+        ],
+        [
+          "Stack",
+          "TypeScript · SQLite"
+        ],
+        [
+          "Year",
+          "2026"
+        ]
+      ],
+      "sections": [
+        [
+          "How it works",
+          "Stripe sends a webhook when a customer pays. The app creates the invoice with its own numbering per series (Spain, EU, Canary Islands, outside the EU, and credit notes), makes the PDF, emails it and saves the number in Stripe. Only OptimaSys staff can log in; customers get their invoices through a service API in the product they use."
+        ]
+      ],
+      "features": [
+        "Invoices created from Stripe payments, with numbering per series and credit notes",
+        "Search, filters, PDF and ZIP download, CSV export",
+        "VAT per quarter (Spanish Modelo 303)",
+        "Users with invitations, an activity log and three languages (NL, ES, EN)",
+        "Tests that run with node --test"
+      ],
+      "cover": {
+        "type": "flow",
+        "items": [
+          "Stripe payment",
+          "Invoice with its own number",
+          "PDF",
+          "Email to the customer"
+        ]
+      }
+    },
+    "sort_order": 3
+  },
+  {
+    "slug": "flexichat",
+    "title": "Flexichat website",
+    "year": "2026",
+    "tag": "OptimaSys internship · web",
+    "kind": "work",
+    "summary": "The promotional website for Flexichat, a chat assistant that answers customers on a company's website and on WhatsApp Business. It has a working demo chat in the hero, a step-by-step setup guide, pricing with Stripe checkout and five languages, and every text can be edited in a CMS.",
+    "role": "Web developer (intern)",
+    "result": "A multilingual sales site that lets visitors try the product and buy a plan directly.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Payload CMS",
+      "Stripe"
+    ],
+    "links": [],
+    "image": "/img/flexichat-1.jpg",
+    "featured": 1,
+    "details": {
+      "lead": "The promotional website for Flexichat, a chat assistant for websites and WhatsApp Business.",
+      "facts": [
+        [
+          "Role",
+          "Web developer"
+        ],
+        [
+          "Company",
+          "OptimaSys, Marbella"
+        ],
+        [
+          "Type",
+          "Promotional website"
+        ],
+        [
+          "Year",
+          "2026"
+        ]
+      ],
+      "sections": [
+        [
+          "What I built",
+          "Flexichat is a chat assistant that answers customers on a company's website and on WhatsApp Business, day and night, in their own language. I built its promotional website: one fast page that explains the product, lets visitors try it, walks them through the setup and lets them choose a plan and pay. It works on desktop, tablet and phone (even foldables), and every text, price and image can be changed in a CMS without touching the code."
+        ]
+      ],
+      "features": [
+        "An interactive demo chat in the hero, so visitors can try it straight away",
+        "A step-by-step setup guide, including WhatsApp Business",
+        "Pricing with Stripe checkout",
+        "A language picker: English, Spanish, Dutch, French and German",
+        "Payload CMS for texts, prices, images and contact messages",
+        "A responsive layout for every screen size"
+      ],
+      "gallery": [
+        [
+          "/img/flexichat-1.jpg",
+          "Hero with a working demo chat"
+        ],
+        [
+          "/img/cs/flexichat-2.webp",
+          "How it works, in three steps"
+        ]
+      ]
+    },
+    "sides": "front,back",
+    "sort_order": 4
+  },
+  {
+    "slug": "laadpaal",
+    "title": "Charging Station App",
+    "year": "2024",
+    "tag": "Delta-N internship · low-code",
+    "kind": "work",
+    "summary": "Delta-N had charging stations but no way to reserve them. I proposed a fix and built a low-code app: see which stations are free, pick a time slot and reserve it in seconds.",
+    "role": "Solo developer",
+    "result": "Replaced walking-and-hoping with reservations; the app is still used daily.",
+    "tools": [
+      "Low-code",
+      "App design",
+      "UX"
+    ],
+    "links": [],
+    "image": "/img/laadpaal-1.jpg",
+    "featured": 1,
+    "details": {
+      "lead": "A reservation app for the charging stations at Delta-N, which I proposed and built during my internship.",
+      "status": "Live and in daily use",
+      "facts": [
+        [
+          "Role",
+          "Solo developer"
+        ],
+        [
+          "Company",
+          "Delta-N"
+        ],
+        [
+          "Tool",
+          "Low-code platform"
+        ],
+        [
+          "Type",
+          "Internship project, 2024"
+        ]
+      ],
+      "sections": [
+        [
+          "The problem",
+          "Delta-N had charging stations in its car park but no way to manage them. Colleagues walked down only to find every station taken: no reservations, no overview. I saw the problem, proposed a solution and built it."
+        ]
+      ],
+      "steps": [
+        [
+          "Check availability",
+          "Open the app and see which charging stations are free (green) or taken (red), in real time.",
+          "/img/laadpaal-1.jpg"
+        ],
+        [
+          "Pick a time",
+          "Tap a station and fill in when you need it: date, start time and end time. A short, simple form.",
+          "/img/cs/laadpaal-3.webp"
+        ],
+        [
+          "Reserved",
+          "One tap on “reserveer hier” and the reservation is confirmed, with a smiley.",
+          "/img/cs/laadpaal-4.webp"
+        ]
+      ],
+      "gallery": [
+        [
+          "/img/laadpaal-1.jpg",
+          "Main screen: free and taken stations"
+        ],
+        [
+          "/img/cs/laadpaal-2.webp",
+          "Date picker"
+        ],
+        [
+          "/img/cs/laadpaal-3.webp",
+          "Booking form"
+        ],
+        [
+          "/img/cs/laadpaal-4.webp",
+          "Confirmation"
+        ]
+      ]
+    },
+    "sides": "front",
+    "sort_order": 5
+  },
+  {
+    "slug": "gemeente",
+    "title": "Youth Voting Platform",
+    "year": "2023",
+    "tag": "Municipality of Delft & Rijswijk · solo, age 15",
+    "kind": "work",
+    "summary": "An event-ideas mailbox for young people in Delft. I wrote the project plan, designed the interface, built it in Oracle APEX and wrote the email logic in PL/SQL: every submission sends one email to the municipality and one back to the young person.",
+    "role": "Solo developer & designer",
+    "result": "Delivered to the Municipality of Delft & Rijswijk as a working platform.",
+    "tools": [
+      "Oracle APEX",
+      "PL/SQL",
+      "UI design"
+    ],
+    "links": [],
+    "image": "/img/gemeente-2.jpg",
+    "featured": 1,
+    "details": {
+      "lead": "A platform where young people in Delft submit ideas for local events. I built it at fifteen.",
+      "status": "Delivered to a real client",
+      "facts": [
+        [
+          "Role",
+          "Solo developer & designer"
+        ],
+        [
+          "Client",
+          "Municipality of Delft & Rijswijk"
+        ],
+        [
+          "Tools",
+          "Oracle APEX · PL/SQL"
+        ],
+        [
+          "Type",
+          "Internship project, 2023"
+        ]
+      ],
+      "sections": [
+        [
+          "What I built",
+          "The Evenementen ideeënbus, an event-ideas mailbox for young people in Delft. Users fill in a multi-step form with their idea and their details, and check everything on a summary screen before submitting. Every submission sends two automatic emails: one to the municipality and one back to the young person as confirmation. I wrote that email logic myself in PL/SQL."
+        ]
+      ],
+      "stats": [
+        [
+          "Oracle APEX",
+          "built in"
+        ],
+        [
+          "PL/SQL",
+          "email logic"
+        ],
+        [
+          "4",
+          "steps in the form"
+        ],
+        [
+          "2",
+          "emails per submission"
+        ]
+      ],
+      "steps": [
+        [
+          "Submit an idea",
+          "Young people fill in a multi-step form: name, age, email, target group and their event idea.",
+          "/img/cs/gemeente-1.webp"
+        ],
+        [
+          "Review the details",
+          "Before submitting, users see a summary of everything they filled in.",
+          "/img/gemeente-2.jpg"
+        ],
+        [
+          "Back-end & email logic",
+          "On submit, two emails are sent automatically: one to the municipality, one to the user. I wrote the whole email flow in PL/SQL inside Oracle APEX.",
+          "/img/cs/gemeente-4.webp"
+        ]
+      ],
+      "quote": [
+        "“And then I interviewed the mayor.”",
+        "Part of the project was interviewing the mayor of Delft, to understand which youth events the city actually wanted."
+      ],
+      "gallery": [
+        [
+          "/img/cs/gemeente-1.webp",
+          "Step 2: your idea"
+        ],
+        [
+          "/img/gemeente-2.jpg",
+          "Step 4: review your details"
+        ],
+        [
+          "/img/cs/gemeente-3.webp",
+          "The Oracle APEX builder (blurred for privacy)"
+        ],
+        [
+          "/img/cs/gemeente-4.webp",
+          "The PL/SQL email logic"
+        ]
+      ]
+    },
+    "sides": "front,back",
+    "sort_order": 6
+  },
+  {
+    "slug": "gilamby",
+    "title": "gilamby.com, this portfolio",
+    "year": "2026",
+    "tag": "Own project · full-stack",
+    "kind": "work",
+    "sides": "front,back,design",
+    "summary": "The website you are looking at. A 3D universe in three.js where every planet is a part of my story, on top of my own Node.js and Express back-end with a SQLite database, a JSON API, an admin page with a login, privacy-friendly visit counting and tests that run in GitHub Actions.",
+    "role": "Designer and full-stack developer",
+    "result": "A portfolio that shows both sides of my work: what you see, and how it works underneath. The code is public on GitHub.",
+    "tools": [
+      "three.js",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "EJS",
+      "GitHub Actions"
+    ],
+    "links": [
+      [
+        "See the code on GitHub",
+        "https://github.com/Gilamby/website-portefolio"
+      ]
+    ],
+    "image": null,
+    "featured": 1,
+    "sort_order": 7,
+    "details": {
+      "lead": "A 3D universe on top of my own back-end.",
+      "status": "Online at gilamby.com",
+      "facts": [
+        [
+          "Role",
+          "Designer & developer"
+        ],
+        [
+          "Type",
+          "Own project"
+        ],
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Code",
+          "Public on GitHub"
+        ]
+      ],
+      "sections": [
+        [
+          "The idea",
+          "A portfolio should not only tell what I can do, it should show it. So the site itself is a full-stack project: an interactive 3D universe for the visitor, and a real back-end underneath that you can try from the page."
+        ],
+        [
+          "Front-end",
+          "The universe is made with three.js. All planet surfaces are drawn by code with noise, so there are no image files. There is a terminal where you can type commands, a black hole made of real lines of my code, and a normal page below it for people who just want to read."
+        ],
+        [
+          "Back-end",
+          "Node.js with Express and a SQLite database. Pages are rendered on the server with EJS, so they also work without JavaScript and search engines can read them. There is a JSON API, an admin page with a bcrypt password, a contact form with spam protection, and a visit counter that saves no IP addresses and no cookies."
+        ],
+        [
+          "How it goes online",
+          "GitHub Actions runs the tests on every change. Every day it starts my server, saves every page and API answer as files and puts them on GitHub Pages, so the numbers stay fresh. I built it together with an AI coding assistant; I designed it, tested it and can explain every file."
+        ]
+      ],
+      "features": [
+        "3D universe with six planets, a black hole and an asteroid belt (three.js)",
+        "A terminal with commands like help, cd projects and curl /api/projects",
+        "Server-rendered pages, a JSON API and an admin page",
+        "12 back-end tests with node:test, run in GitHub Actions",
+        "No cookies, no IP addresses, fonts on my own server"
+      ],
+      "cover": {
+        "type": "stats",
+        "items": [
+          [
+            "6",
+            "planets in a 3D universe"
+          ],
+          [
+            "12",
+            "back-end tests on every change"
+          ],
+          [
+            "0",
+            "cookies or IP addresses saved"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "slug": "funfactory",
+    "title": "FunFactory",
+    "year": "2024",
+    "tag": "School · design & front-end",
+    "kind": "school",
+    "summary": "A full web design project for a sustainable toy webshop: wireframes for every page, a style guide in Figma, then the whole site built in HTML, CSS and JavaScript.",
+    "role": "Designer & front-end developer",
+    "result": "A complete design system and a working webshop built from it.",
+    "tools": [
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": [],
+    "image": "/img/funfactory.png",
+    "featured": 0,
+    "details": {
+      "lead": "A sustainable toy webshop, from the first wireframe to the finished website.",
+      "facts": [
+        [
+          "Role",
+          "Solo designer & developer"
+        ],
+        [
+          "Tools",
+          "Figma · HTML · CSS · JavaScript"
+        ],
+        [
+          "Type",
+          "School project"
+        ],
+        [
+          "Year",
+          "2024"
+        ]
+      ],
+      "sections": [
+        [
+          "The brief",
+          "A complete web design project for a sustainable toy webshop: every screen and every state, from the first wireframe to the finished website."
+        ]
+      ],
+      "steps": [
+        [
+          "Research & wireframes",
+          "I mapped out every page in Figma first: low-fidelity wireframes for the homepage, product page, detail page and cart. No colours yet, only structure and flow.",
+          "/img/cs/funfactory-wireframes.webp"
+        ],
+        [
+          "UI design in Figma",
+          "Next came the colour palette, typography, buttons and cards, all documented in a style guide before I wrote a single line of code.",
+          "/img/cs/funfactory-styleguide.webp"
+        ],
+        [
+          "Build",
+          "I translated the design into a working website in HTML, CSS and JavaScript: homepage, product page, detail page and cart.",
+          "/img/cs/funfactory-final.webp"
+        ]
+      ],
+      "gallery": [
+        [
+          "/img/cs/funfactory-final.webp",
+          "The finished homepage"
+        ],
+        [
+          "/img/cs/funfactory-home.webp",
+          "Homepage, product page and cart"
+        ],
+        [
+          "/img/cs/funfactory-styleguide.webp",
+          "The style guide"
+        ],
+        [
+          "/img/cs/funfactory-wireframes.webp",
+          "Homepage wireframe"
+        ],
+        [
+          "/img/cs/funfactory-product.webp",
+          "Product page wireframe"
+        ],
+        [
+          "/img/cs/funfactory-mobile.webp",
+          "Detail page wireframe"
+        ]
+      ]
+    },
+    "sides": "front,design",
+    "sort_order": 8
+  },
+  {
+    "slug": "redfrontier",
+    "title": "Red Frontier",
+    "year": "2025",
+    "tag": "School · group project",
+    "kind": "school",
+    "summary": "A group project at school: a travel website for trips to Mars, with facilities, recreation and flight tickets.",
+    "role": "Team member: design & front-end",
+    "result": "A finished, live group website delivered within the school sprint.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": [
+      [
+        "Live demo",
+        "https://102454.stu.sd-lab.nl/gr7_M2M-main/gr7_M2M-main/index.html"
+      ]
+    ],
+    "image": "/img/red-frontier.png",
+    "featured": 0,
+    "details": {
+      "steps": []
+    },
+    "sides": "front",
+    "sort_order": 9
+  },
+  {
+    "slug": "marktplaats",
+    "title": "Marktplaats",
+    "year": "2025",
+    "tag": "School · group project",
+    "kind": "school",
+    "summary": "A marketplace website built with my class: product listings, categories and featured products.",
+    "role": "Team member: front-end",
+    "result": "A working marketplace prototype, live online.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": [
+      [
+        "Live demo",
+        "https://102454.stu.sd-lab.nl/Marktplaats-main/"
+      ]
+    ],
+    "image": "/img/marktplaats.png",
+    "featured": 0,
+    "details": {
+      "steps": []
+    },
+    "sides": "front",
+    "sort_order": 10
+  },
+  {
+    "slug": "quizzy",
+    "title": "Quizzy",
+    "year": "2025",
+    "tag": "School · group project",
+    "kind": "school",
+    "summary": "A quiz web app built with my class: create quizzes, pick a category and play.",
+    "role": "Team member: front-end",
+    "result": "A playable quiz application, live online.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "links": [
+      [
+        "Live demo",
+        "https://102454.stu.sd-lab.nl/Quizzy-main/"
+      ]
+    ],
+    "image": "/img/quizzy.png",
+    "featured": 0,
+    "details": {
+      "steps": []
+    },
+    "sides": "front",
+    "sort_order": 11
+  }
+]

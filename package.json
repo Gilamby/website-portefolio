@@ -1,12 +1,31 @@
 {
-  "name": "fabian-corsalini-portfolio",
-  "version": "1.0.0",
+  "name": "gilamby-portfolio",
+  "version": "2.0.0",
   "private": true,
-  "description": "Interactive 3D portfolio of Fabian Corsalini, Creative Software Developer",
+  "description": "Portfolio of Fabian Corsalini: a Node.js + Express back-end with SQLite and server-rendered pages",
+  "main": "server/server.js",
   "scripts": {
-    "build": "esbuild src/entry.js --bundle --format=iife --outfile=app.js --minify --target=es2020 && esbuild src/quick.js --bundle --format=cjs --platform=node --outfile=.build/quick.cjs --log-level=warning && esbuild src/content.js --bundle --format=cjs --platform=node --outfile=.build/content.cjs --log-level=warning && node tools/prerender.js",
-    "start": "python3 -m http.server 8300"
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "seed": "node server/seed.js",
+    "hash-password": "node server/hash-password.js",
+    "test": "node --test tests/*.test.js",
+    "build:static": "node tools/build-static.js"
   },
-  "dependencies": { "three": "^0.170.0" },
-  "devDependencies": { "esbuild": "^0.28.2" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-session": "^2.1.1",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
 }

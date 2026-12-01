@@ -1,0 +1,14 @@
+<%- include('../partials/head', { title: 'Admin login', description: 'Admin', bodyClass: 'admin' }) %>
+<main id="main" class="wrap admin-login">
+  <h1>Admin</h1>
+  <% if (!ready) { %>
+    <p class="form-error">The admin password is not set yet. Run <code>npm run hash-password</code> and put the line in <code>.env</code>.</p>
+  <% } %>
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/admin/login" class="contact-form">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%#
+  The picture of a project: a screenshot in a browser window,
+  or for projects without screenshots a "cover" made from real facts.
+%>
+<% const cover = p.details && p.details.cover; %>
+<div class="shot">
+  <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= p.links.length ? p.links[0][1].replace(/^https?:\/\//, '').replace(/\/$/, '') : p.title %></span></div>
+  <% if (p.image) { %>
+    <img src="<%= p.image %>" alt="Screenshot of <%= p.title %>" loading="lazy">
+  <% } else if (cover && cover.type === 'stats') { %>
+    <div class="cover-stats">
+      <% for (const [number, label] of cover.items) { %>
+      <div><strong><%= number %></strong><span><%= label %></span></div>
+      <% } %>
+    </div>
+  <% } else if (cover && cover.type === 'flow') { %>
+    <ol class="cover-flow">
+      <% for (const step of cover.items) { %><li><%= step %></li><% } %>
+    </ol>
+  <% } else { %>
+    <div class="cover-title"><%= p.title %></div>
+  <% } %>
+</div>
