@@ -2,10 +2,9 @@
 
 My portfolio as a full-stack web app.
 
-- **Front-end:** a title screen, a jump to hyperspace, and then a 3D universe made
-  with three.js where every planet is a part of my story (projects, my route, about
-  me, skills, contact). A black hole made of my own code is the "under the hood"
-  part. There is a terminal (type `help`), and a normal page below for reading.
+- **Front-end:** a title screen and an intro with space videos, then a page about
+  why I want to study Applied Data Science & AI at BUas, my projects, my route,
+  my skills and how this site works. Plain HTML, CSS and JavaScript.
 - **Back-end:** my own Node.js + Express server with a SQLite database. It renders
   the pages, has a JSON API, saves contact messages, counts visits (without tracking
   people) and has an admin where I edit my projects without touching the code.
@@ -39,9 +38,9 @@ Then go to http://localhost:3000/admin.
 
 | Part | What it does |
 | --- | --- |
-| `public/js/universe.js` | The 3D universe (three.js): planets, black hole, flying to a planet |
-| `public/js/app.js` | Title screen, hyperspace jump, planet panels, project cards, terminal |
-| `public/js/vortex.js` | The black hole of code on the title screen |
+| `public/js/app.js` | Title screen and the intro with videos |
+| `public/js/home.js` | Project slider and filters, API panel, GitHub commits, contact form |
+| `public/video/` | Space videos (Pixabay, Pixabay Content License) |
 | `tools/build-static.js` | Makes the GitHub Pages version in `out/` |
 | `server/server.js` | Starts Express: security headers, sessions, static files, routes |
 | `server/db.js` | The SQLite database and its tables |

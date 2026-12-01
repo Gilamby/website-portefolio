@@ -15,7 +15,7 @@ for (const name of ['CNAME', '.nojekyll', 'robots.txt', 'sitemap.xml', 'Fabian-C
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const HEAD_EXTRA = `
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cinzel:wght@400..900&family=Cinzel+Decorative:wght@700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono&display=swap">
-  <script type="importmap">{"imports":{"three":"${THREE_CDN}build/three.module.min.js","three/addons/":"${THREE_CDN}examples/jsm/"}}</script>`;
+`;
 
 const TOP = 'css|js|img|fonts|video|vendor|api|Fabian-Corsalini-CV\\.pdf';
 

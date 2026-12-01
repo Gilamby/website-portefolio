@@ -13,67 +13,29 @@ const watchVideo = new IntersectionObserver(entries => {
 });
 document.querySelectorAll('.section-video, .bg-video').forEach(video => watchVideo.observe(video));
 
-// ---------- the project slider ----------
+// ---------- the years on the side: light up the year you are reading ----------
 
-const slides = document.getElementById('slides');
-const dots = [...document.querySelectorAll('#slider-dots button')];
+const railLinks = [...document.querySelectorAll('#year-rail a')];
+const rail = document.getElementById('year-rail');
+const journeyBox = document.getElementById('journey');
 
-function visibleSlides() {
-  return [...slides.children].filter(slide => !slide.hidden);
-}
-
-// which slide is the most to the left right now?
-function currentSlide() {
-  const list = visibleSlides();
-  const left = slides.getBoundingClientRect().left;
-  let best = 0;
-  list.forEach((slide, i) => {
-    if (Math.abs(slide.getBoundingClientRect().left - left) < Math.abs(list[best].getBoundingClientRect().left - left)) best = i;
-  });
-  return best;
-}
-
-function goToSlide(index) {
-  const list = visibleSlides();
-  const slide = list[Math.max(0, Math.min(index, list.length - 1))];
-  if (slide) slides.scrollTo({ left: slide.offsetLeft - slides.offsetLeft, behavior: 'smooth' });
-}
-
-document.getElementById('slide-prev').addEventListener('click', () => goToSlide(currentSlide() - 1));
-document.getElementById('slide-next').addEventListener('click', () => goToSlide(currentSlide() + 1));
-dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.go))));
-
-// the dots show where you are
-slides.addEventListener('scroll', () => {
-  const all = [...slides.children];
-  const now = visibleSlides()[currentSlide()];
-  dots.forEach((dot, i) => dot.classList.toggle('is-on', all[i] === now));
-}, { passive: true });
-dots[0]?.classList.add('is-on');
-
-// ---------- project filters ----------
-
-const chips = document.querySelectorAll('.chip');
-const projects = document.querySelectorAll('.slide, .mini');
-const emptyText = document.getElementById('empty-filter');
-
-chips.forEach(chip => {
-  chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-
-    let visible = 0;
-    projects.forEach(project => {
-      const sides = project.dataset.sides.split(' ');
-      const show = filter === 'all' || sides.includes(filter);
-      project.hidden = !show;
-      if (show) visible++;
+const watchYear = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    railLinks.forEach(link => {
+      const on = link.dataset.year === entry.target.id;
+      link.classList.toggle('is-on', on);
+      if (on) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
     });
-    emptyText.hidden = visible > 0;
-    dots.forEach((dot, i) => { dot.hidden = slides.children[i].hidden; });
-    slides.scrollTo({ left: 0 });
-  });
-});
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.year-scene').forEach(scene => watchYear.observe(scene));
+
+// the rail is only shown while you are in the journey
+new IntersectionObserver(entries => {
+  rail.classList.toggle('is-on', entries[0].isIntersecting);
+}, { rootMargin: '-40% 0px -40% 0px' }).observe(journeyBox);
 
 // ---------- live API panel ----------
 

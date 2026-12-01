@@ -3,7 +3,7 @@
 const express = require('express');
 const { db, toProject } = require('../db');
 const { countVisit, getStats } = require('../visits');
-const { profile, contact, experience, skills } = require('../content');
+const { profile, contact, experience, skills, buas, journey } = require('../content');
 
 const router = express.Router();
 
@@ -27,7 +27,8 @@ function skillsWithProjects(projects) {
 router.get('/', countVisit('Home'), (req, res) => {
   const projects = allProjects();
   res.render('home', {
-    profile, contact, experience,
+    profile, contact, experience, buas, journey,
+    bySlug: Object.fromEntries(projects.map(p => [p.slug, p])),
     featured: projects.filter(p => p.featured),
     more: projects.filter(p => !p.featured),
     skills: skillsWithProjects(projects),

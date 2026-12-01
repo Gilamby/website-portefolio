@@ -59,12 +59,6 @@ async function main() {
 
     // the files that do not change: css, js, images, fonts, the CV
     fs.cpSync(path.join(root, 'public'), out, { recursive: true });
-    fs.cpSync(path.join(root, 'node_modules', 'three', 'build', 'three.module.min.js'), path.join(out, 'vendor', 'three.module.min.js'));
-    const { ADDONS, readAddon } = require('../server/vendor');
-    for (const name of ADDONS) {
-        fs.mkdirSync(path.join(out, 'vendor', 'addons', path.dirname(name)), { recursive: true });
-        fs.writeFileSync(path.join(out, 'vendor', 'addons', name), readAddon(name));
-    }
 
     // the old 3D portfolio, with the images it needs
     fs.cpSync(path.join(root, '3d'), path.join(out, '3d'), {

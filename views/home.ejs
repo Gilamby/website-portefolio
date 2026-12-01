@@ -13,15 +13,6 @@
         count: all.length,
         projects: featured.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, year: p.year, sides: p.sides, url: '/projects/' + p.slug }))
     }, null, 2);
-    // the planets of my universe, in the order of my story
-    const chapters = [
-        { id: 'projects', nr: '01', name: 'Projects', info: all.length + ' projects' },
-        { id: 'route', nr: '02', name: 'My route', info: 'Delft → Marbella' },
-        { id: 'about', nr: '03', name: 'About me', info: 'who I am' },
-        { id: 'skills', nr: '04', name: 'Skills', info: 'front + back' },
-        { id: 'hood', nr: '05', name: 'Under the hood', info: 'this server' },
-        { id: 'contact', nr: '06', name: 'Contact', info: 'send a signal' }
-    ];
 %>
 <main id="main">
 
@@ -34,7 +25,7 @@
         <p class="title-motto">I'm a dreamer. I believe everything is possible, so I build it.</p>
         <p class="title-who">Full-stack developer from Delft, 18. I build the screen people use and the server behind it. Right now I do that for real customers in Marbella.</p>
         <div class="title-buttons">
-            <a class="btn start-btn" id="start-btn" href="#projects" role="button">Start</a>
+            <a class="btn start-btn" id="start-btn" href="#journey" role="button">Start</a>
             <a class="btn btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">Download my CV</a>
         </div>
     </div>
@@ -48,299 +39,114 @@
     <p class="portal-text" id="portal-text"></p>
 </div>
 
-<!-- ── 3. arrived: the Gilamby system, a 2D page with space videos ── -->
-<section class="system" id="system" aria-labelledby="system-title">
+<!-- ── 3. arrived: the journey from 2016 to 2027, one scene per year ── -->
+<section class="system scene" id="system" aria-labelledby="system-title">
     <video class="bg-video" src="/video/nebula.mp4" poster="/video/nebula.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <video class="arrival" id="arrival" src="/video/flare.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="wrap system-inner">
-        <p class="eyebrow">you arrived in the Gilamby system</p>
-        <h2 id="system-title" class="system-title">Every planet is a dream I made real</h2>
-        <p class="system-lead">At eight I dreamed of making my own games. Since then I have turned ideas into software for a city, a company in Delft and customers in Marbella. Pick a planet, or explore the whole system in 3D.</p>
-        <ul class="planets">
-            <% for (const c of chapters) { %>
-            <li>
-                <a class="planet-card" href="#<%= { projects: 'projects', route: 'experience', about: 'about', skills: 'skills', hood: 'under-the-hood', contact: 'contact' }[c.id] %>">
-                    <span class="orb orb-<%= c.id %>" aria-hidden="true"></span>
-                    <span class="planet-nr"><%= c.nr %></span>
-                    <strong><%= c.name %></strong>
-                    <small><%= c.info %></small>
-                </a>
-            </li>
-            <% } %>
-        </ul>
+        <p class="eyebrow">my journey</p>
+        <h2 id="system-title" class="system-title">From a dream at eight to Breda in 2027</h2>
+        <p class="system-lead">Every year I turned a dream into something real. Scroll through my journey: what I built, for whom, and what I learned. It ends with my next dream: <%= buas.title %>.</p>
         <div class="system-actions">
-            <button type="button" class="btn btn-ghost" id="open-3d">Explore the system in 3D</button>
+            <a class="btn" href="#y2016">Start the journey</a>
+            <a class="btn btn-ghost" href="#y2027">Why BUas</a>
             <button type="button" class="replay" id="replay">replay intro</button>
         </div>
     </div>
 </section>
 
-<!-- ── the 3D version of the system (opens on top of the page) ── -->
-<section class="stage" id="stage" aria-label="My universe: every planet is a part of my story"
-    data-nebula="/video/nebula.mp4"
-    data-projects="<%= JSON.stringify(all.map(p => ({ slug: p.slug, title: p.title, year: p.year, image: p.image }))) %>">
-    <canvas class="universe" id="universe" aria-hidden="true"></canvas>
-    <div class="labels" id="labels" aria-hidden="true"></div>
+<!-- the years on the side: shows where you are in the journey -->
+<nav class="year-rail" id="year-rail" aria-label="Years">
+    <ol>
+        <% for (const y of journey) { %><li><a href="#<%= y.id %>" data-year="<%= y.id %>"><%= y.year %></a></li><% } %>
+        <li><a href="#y2027" data-year="y2027" class="rail-next">2027</a></li>
+    </ol>
+</nav>
 
-    <div class="hud-layer">
-        <div class="hud-top">
-            <p class="hud-brand">Gilamby system</p>
-            <button type="button" class="replay" id="close-3d">close 3D [esc]</button>
-            <p class="hud-hint">Click a planet, or type <kbd>help</kbd> in the terminal</p>
+<div id="journey">
+<% journey.forEach((y, i) => { %>
+<section class="scene year-scene <%= i % 2 ? 'scene-flip' : '' %>" id="<%= y.id %>" aria-labelledby="<%= y.id %>-title">
+    <video class="section-video" src="/video/<%= y.video %>.mp4" poster="/video/<%= y.video %>.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="wrap scene-inner">
+        <header class="year-head">
+            <p class="year-big" aria-hidden="true"><%= y.year %></p>
+            <p class="year-meta"><%= y.year %>, <%= y.age %>, <%= y.place %></p>
+            <h2 id="<%= y.id %>-title"><%= y.title %></h2>
+        </header>
+
+        <div class="story">
+            <div class="story-part"><h3>The situation</h3><p><%= y.context %></p></div>
+            <div class="story-part"><h3>What I did</h3><p><%= y.did %></p></div>
+            <div class="story-part story-result"><h3>Result</h3><p><%= y.result %></p></div>
+            <div class="story-part"><h3>What I learned</h3><ul><% for (const l of y.learned) { %><li><%= l %></li><% } %></ul></div>
         </div>
 
-        <nav class="systems" aria-label="Planets">
-            <ul>
-                <% for (const c of chapters) { %>
-                <li><button type="button" data-planet="<%= c.id %>"><b><%= c.nr %></b> <%= c.name %> <span><%= c.info %></span></button></li>
-                <% } %>
-            </ul>
-        </nav>
-
-        <div class="terminal" id="terminal">
-            <ul class="terminal-log" id="terminal-log" aria-live="polite"></ul>
-            <form id="terminal-form" autocomplete="off">
-                <label for="terminal-input">fabian@gilamby:~$</label>
-                <input id="terminal-input" spellcheck="false" placeholder="type help">
-            </form>
+        <% const list = y.projects.map(slug => bySlug[slug]).filter(Boolean); %>
+        <% if (list.length) { %>
+        <div class="year-projects <%= list.length === 1 ? 'one' : '' %>">
+            <% for (const p of list) { %>
+            <a class="year-project" href="/projects/<%= p.slug %>">
+                <div class="yp-pic">
+                    <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><%- include('partials/shot', { p }) %><% } %>
+                </div>
+                <div class="yp-text">
+                    <strong><%= p.title %></strong>
+                    <span><%= short(p.summary, 120) %></span>
+                    <ul class="sides" aria-label="Parts I built"><% for (const s of p.sides) { %><li class="side side-<%= s %>"><%= sideNames[s] %></li><% } %></ul>
+                    <em>Read the case study</em>
+                </div>
+            </a>
+            <% } %>
         </div>
-
-
+        <% } %>
     </div>
+</section>
+<% }) %>
 
-    <aside class="planet-panel" id="panel" aria-labelledby="panel-title" hidden>
-        <button type="button" class="panel-close" id="panel-close">close [esc]</button>
-        <div id="panel-body"></div>
-    </aside>
+<!-- 2027: the next dream -->
+<section class="scene year-scene buas-scene" id="y2027" aria-labelledby="y2027-title">
+    <video class="section-video" src="/video/nebula.mp4" poster="/video/nebula.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="wrap scene-inner">
+        <header class="year-head">
+            <p class="year-big year-next" aria-hidden="true">2027</p>
+            <p class="year-meta">2027, age 19, Breda</p>
+            <h2 id="y2027-title"><%= buas.title %></h2>
+            <p class="buas-lead"><%= buas.lead %></p>
+        </header>
 
-    <!-- the projects as hologram cards above a projector -->
-    <div class="holo-deck" id="deck" hidden>
-        <button type="button" class="panel-close deck-close" id="deck-close">close [esc]</button>
-        <p class="deck-title" id="deck-title">01 · Projects</p>
-        <div class="deck-cards" id="deck-cards">
-            <% all.forEach((p, i) => { %>
-            <article class="deck-card" data-index="<%= i %>">
-                <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><div class="deck-noimg"><%= p.title %></div><% } %>
-                <p class="deck-meta"><%= p.year %>, <%= where(p) %></p>
-                <h3><%= p.title %></h3>
-                <p><%= short(p.summary, 150) %></p>
-                <a class="btn btn-small" href="/projects/<%= p.slug %>" tabindex="-1">Open case study</a>
+        <div class="why-grid">
+            <% buas.why.forEach(([title, text]) => { %>
+            <article class="why-card">
+                <h3><%= title %></h3>
+                <p><%= text %></p>
             </article>
             <% }) %>
         </div>
-        <div class="deck-nav">
-            <button type="button" id="deck-prev" aria-label="Previous project">‹</button>
-            <span id="deck-count" aria-live="polite">1 / <%= all.length %></span>
-            <button type="button" id="deck-next" aria-label="Next project">›</button>
-        </div>
-        <div class="deck-projector" aria-hidden="true"></div>
-    </div>
-</section>
 
-<!-- the content of the planet panels -->
-<template id="tpl-route">
-    <p class="eyebrow">02 / my route</p>
-    <h2 id="panel-title">From Delft to Marbella, next Breda</h2>
-    <ol class="timeline">
-        <% for (const job of experience) { %>
-        <li><p class="tl-when"><%= job.when %></p><h3><%= job.title %></h3><p class="tl-org"><%= job.org %>, <%= job.place %></p><p><%= job.text %></p></li>
-        <% } %>
-        <li class="tl-next"><p class="tl-when">Sept 2027, next</p><h3>Applied Data Science &amp; AI</h3><p class="tl-org">Breda University of Applied Sciences</p></li>
-    </ol>
-</template>
-
-<template id="tpl-about">
-    <p class="eyebrow">03 / about me</p>
-    <div class="holo panel-holo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini"></div>
-    <h2 id="panel-title">Hi, I'm Fabian</h2>
-    <% for (const text of profile.about) { %><p><%= text %></p><% } %>
-    <h3>What's next</h3>
-    <p><%= profile.whyNext %></p>
-    <p class="ai-note"><%= profile.ai %></p>
-</template>
-
-<template id="tpl-skills">
-    <p class="eyebrow">04 / skills</p>
-    <h2 id="panel-title">Both sides of a web product</h2>
-    <% for (const group of skills) { %>
-    <div class="skill-group">
-        <h3><%= group.group %></h3>
-        <ul>
-            <% for (const item of group.items) { %>
-            <li><span class="skill-name"><%= item.name %></span><% if (item.projects.length) { %><span class="skill-used">Used in <%= item.projects.map(p => p.title).join(', ') %></span><% } %></li>
-            <% } %>
-        </ul>
-    </div>
-    <% } %>
-</template>
-
-<template id="tpl-hood">
-    <p class="eyebrow">05 / under the hood</p>
-    <h2 id="panel-title">This website has a back-end</h2>
-    <p>This website has its own Node.js back-end with a SQLite database. Try it in the terminal: type <kbd>curl /api/projects</kbd> or <kbd>curl /api/stats</kbd>.</p>
-    <% if (isStatic) { %><p class="api-note">This online version runs on GitHub Pages. GitHub Actions starts my server every day, saves every page and API answer, and GitHub serves those files. The live version with the admin and the contact form runs with <code>npm start</code>.</p><% } %>
-    <ol class="stack">
-        <li><strong>Browser</strong><span>HTML, CSS, JavaScript, three.js</span></li>
-        <li><strong>Express</strong><span>routes, API, login, security headers</span></li>
-        <li><strong>SQLite</strong><span>projects, messages, visits</span></li>
-        <li><strong>GitHub</strong><span>tests and deploy with GitHub Actions</span></li>
-    </ol>
-    <div class="panel-more"><a class="btn btn-small" href="#under-the-hood">See the live API panel</a><a class="btn btn-small btn-ghost" href="/data">Open the data page</a></div>
-</template>
-
-<template id="tpl-contact">
-    <p class="eyebrow">06 / contact</p>
-    <h2 id="panel-title">Send a signal</h2>
-    <p>Questions about a project, an internship or my application? I'd love to hear from you.</p>
-    <ul class="contact-list">
-        <li><span>Email</span> <a href="mailto:<%= contact.email %>"><%= contact.email %></a></li>
-        <li><span>Work</span> <a href="mailto:<%= contact.workEmail %>"><%= contact.workEmail %></a></li>
-        <li><span>Phone</span> <a href="tel:<%= contact.phone.replace(/\s/g, '') %>"><%= contact.phone %></a></li>
-        <li><span>LinkedIn</span> <a href="<%= contact.linkedin %>" target="_blank" rel="noopener">fabian-corsalini</a></li>
-        <li><span>GitHub</span> <a href="<%= contact.github %>" target="_blank" rel="noopener">Gilamby</a></li>
-    </ul>
-    <div class="panel-more"><a class="btn btn-small" href="#contact">Write a message</a><a class="btn btn-small btn-ghost" href="<%= contact.cv %>" target="_blank" rel="noopener">My CV</a></div>
-</template>
-
-<section class="section projects-section has-video" id="projects" aria-labelledby="projects-title">
-  <video class="section-video" src="/video/asteroids.mp4" poster="/video/asteroids.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">01 / selected work</p>
-      <h2 id="projects-title">Real products, for real people</h2>
-      <p>Most of these are used by customers, colleagues or a city. For each one I tell what the problem was, what I built and what I learned.</p>
-    </div>
-
-    <div class="filters" role="group" aria-label="Show projects">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="chip" data-filter="back" aria-pressed="false">Back-end</button>
-      <button type="button" class="chip" data-filter="front" aria-pressed="false">Front-end</button>
-      <button type="button" class="chip" data-filter="design" aria-pressed="false">Design</button>
-    </div>
-
-    <!-- the big projects in a slider: pictures on top, the story below -->
-    <div class="slider" id="slider">
-      <div class="slides" id="slides" tabindex="0" aria-label="Projects, scroll sideways">
-        <% featured.forEach((p, i) => {
-             const gallery = ((p.details && p.details.gallery) || []).map(g => g[0]).filter(img => img !== p.image);
-             const thumbs = gallery.slice(0, 2);
-        %>
-        <article class="slide" data-sides="<%= p.sides.join(' ') %>" aria-label="<%= p.title %>, <%= i + 1 %> of <%= featured.length %>">
-          <div class="slide-pics <%= thumbs.length ? '' : 'slide-pics-one' %>">
-            <a class="slide-main" href="/projects/<%= p.slug %>" tabindex="-1" aria-hidden="true">
-              <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } else { %><%- include('partials/shot', { p }) %><% } %>
-            </a>
-            <% for (const img of thumbs) { %>
-            <a class="slide-thumb" href="/projects/<%= p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= img %>" alt="" loading="lazy"></a>
-            <% } %>
-          </div>
-          <div class="slide-text">
-            <div>
-              <p class="work-where"><%= p.year %>, <%= where(p) %></p>
-              <h3><a href="/projects/<%= p.slug %>"><%= p.title %></a></h3>
-              <ul class="sides" aria-label="Parts I built">
-                <% for (const s of p.sides) { %><li class="side side-<%= s %>"><%= sideNames[s] %></li><% } %>
-              </ul>
+        <div class="bring-learn">
+            <div class="hud bl-box">
+                <h3>What I already bring</h3>
+                <ul><% for (const item of buas.bring) { %><li><%= item %></li><% } %></ul>
             </div>
-            <div>
-              <p><%= short(p.summary, 230) %></p>
-              <p class="work-result"><strong>Result:</strong> <%= p.result %></p>
-              <ul class="tools" aria-label="Tools">
-                <% for (const t of p.tools) { %><li><%= t %></li><% } %>
-              </ul>
-              <p class="work-links">
-                <a class="btn btn-small" href="/projects/<%= p.slug %>">Read the case study</a>
-                <% for (const [label, url] of p.links) { %>
-                  <a class="btn btn-small btn-ghost" href="<%= url %>" target="_blank" rel="noopener"><%= label %></a>
-                <% } %>
-              </p>
+            <div class="hud bl-box">
+                <h3>What I want to learn at BUas</h3>
+                <ul><% for (const item of buas.learn) { %><li><%= item %></li><% } %></ul>
             </div>
-          </div>
-        </article>
-        <% }) %>
-      </div>
-      <div class="slider-nav">
-        <button type="button" class="slider-btn" id="slide-prev" aria-label="Previous project">‹</button>
-        <div class="slider-dots" id="slider-dots">
-          <% featured.forEach((p, i) => { %><button type="button" aria-label="Show <%= p.title %>" data-go="<%= i %>"></button><% }) %>
         </div>
-        <button type="button" class="slider-btn" id="slide-next" aria-label="Next project">›</button>
-      </div>
-    </div>
 
-    <% if (more.length) { %>
-    <h3 class="subhead">School projects</h3>
-    <div class="mini-grid">
-      <% for (const p of more) { %>
-      <a class="mini" href="/projects/<%= p.slug %>" data-sides="<%= p.sides.join(' ') %>">
-        <% if (p.image) { %><img src="<%= p.image %>" alt="" loading="lazy"><% } %>
-        <span class="mini-title"><%= p.title %></span>
-        <span class="mini-text"><%= p.year %>, <%= where(p).replace('School', 'school').replace(/^school$/, 'school project') %></span>
-      </a>
-      <% } %>
+        <div class="fighter">
+            <div>
+                <div class="holo fighter-photo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini" loading="lazy"></div>
+                <h3 class="fighter-title">I'm a fighter</h3>
+            </div>
+            <div class="fighter-text">
+                <% for (const text of buas.fighter) { %><p><%= text %></p><% } %>
+                <p class="ai-note"><%= profile.ai %></p>
+            </div>
+        </div>
     </div>
-    <% } %>
-    <p class="empty-filter" id="empty-filter" hidden>No projects with this filter.</p>
-  </div>
 </section>
-
-<section class="section journey-section grid-bg" id="experience" aria-labelledby="journey-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">02 / my route</p>
-      <h2 id="journey-title">From Delft to Marbella, and next to Breda</h2>
-      <p>The solid line is the road I already travelled. The dashed line is my next dream: Applied Data Science &amp; AI at BUas.</p>
-    </div>
-    <div class="journey">
-      <svg class="route" viewBox="0 0 520 560" role="img" aria-labelledby="route-title">
-        <title id="route-title">My route: Delft, Rotterdam, Marbella, and next Breda</title>
-        <path class="route-line" d="M120 70 C 150 120, 150 150, 150 190 C 160 300, 330 330, 400 470" />
-        <path class="route-next" d="M400 470 C 470 380, 470 260, 330 150" />
-        <g class="stop"><circle cx="120" cy="70" r="9" /><text x="140" y="64">Delft</text><text class="stop-year" x="140" y="84">2023, 2024</text></g>
-        <g class="stop"><circle cx="150" cy="190" r="9" /><text x="170" y="184">Rotterdam</text><text class="stop-year" x="170" y="204">2024 – now</text></g>
-        <g class="stop"><circle cx="400" cy="470" r="9" /><text x="300" y="512">Marbella</text><text class="stop-year" x="300" y="532">Oct 2026 – now</text></g>
-        <g class="stop stop-next"><circle cx="330" cy="150" r="9" /><text x="350" y="144">Breda</text><text class="stop-year" x="350" y="164">Sept 2027, next</text></g>
-      </svg>
-
-      <ol class="timeline">
-        <% for (const job of experience) { %>
-        <li>
-          <p class="tl-when"><%= job.when %></p>
-          <h3><%= job.title %></h3>
-          <p class="tl-org"><%= job.org %>, <%= job.place %></p>
-          <p><%= job.text %></p>
-        </li>
-        <% } %>
-        <li class="tl-next">
-          <p class="tl-when">Sept 2027, next</p>
-          <h3>Applied Data Science &amp; AI</h3>
-          <p class="tl-org">Breda University of Applied Sciences</p>
-          <p>My next step: learning how data and AI really work.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section about-section" id="about" aria-labelledby="about-title">
-  <div class="wrap about-grid">
-    <div class="about-side">
-      <div class="holo about-photo"><img src="/img/fabian-photo.webp" alt="Photo of Fabian Corsalini" width="400" height="400" loading="lazy"></div>
-      <p class="about-caption">hologram.load("fabian.webp")</p>
-    </div>
-    <div>
-      <p class="eyebrow">03 / about me</p>
-      <h2 id="about-title">I started at eight, because I wanted to make my own games</h2>
-      <% for (const text of profile.about) { %><p><%= text %></p><% } %>
-      <div class="next-box">
-        <h3>What's next</h3>
-        <p><%= profile.whyNext %></p>
-      </div>
-      <p class="ai-note"><%= profile.ai %></p>
-      <p class="langs"><strong>Languages:</strong> <%= profile.languages.join(', ') %></p>
-    </div>
-  </div>
-</section>
+</div>
 
 <section class="section section-alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
@@ -441,8 +247,8 @@
         <p class="tile-label">skills, each linked to a project</p>
       </div>
       <div class="tile">
-        <p class="tile-number">6</p>
-        <p class="tile-label">planets in my universe</p>
+        <p class="tile-number"><%= journey.length + 1 %></p>
+        <p class="tile-label">years in my journey, 2016 to 2027</p>
       </div>
       <% } %>
     </div>
@@ -514,4 +320,4 @@
 </section>
 
 </main>
-<%- include('partials/footer', { scripts: ['/js/home.js'], modules: ['/js/app.js'] }) %>
+<%- include('partials/footer', { scripts: ['/js/app.js', '/js/home.js'] }) %>

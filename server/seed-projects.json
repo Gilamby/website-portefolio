@@ -517,11 +517,10 @@
     "tag": "Own project · full-stack",
     "kind": "work",
     "sides": "front,back,design",
-    "summary": "The website you are looking at. A 3D universe in three.js where every planet is a part of my story, on top of my own Node.js and Express back-end with a SQLite database, a JSON API, an admin page with a login, privacy-friendly visit counting and tests that run in GitHub Actions.",
+    "summary": "The website you are looking at. A cinematic intro with space videos, on top of my own Node.js and Express back-end with a SQLite database, a JSON API, an admin page with a login, privacy-friendly visit counting and tests that run in GitHub Actions.",
     "role": "Designer and full-stack developer",
     "result": "A portfolio that shows both sides of my work: what you see, and how it works underneath. The code is public on GitHub.",
     "tools": [
-      "three.js",
       "JavaScript",
       "Node.js",
       "Express",
@@ -539,7 +538,7 @@
     "featured": 1,
     "sort_order": 7,
     "details": {
-      "lead": "A 3D universe on top of my own back-end.",
+      "lead": "My own back-end, with a story on top.",
       "status": "Online at gilamby.com",
       "facts": [
         [
@@ -566,7 +565,7 @@
         ],
         [
           "Front-end",
-          "The universe is made with three.js. All planet surfaces are drawn by code with noise, so there are no image files. There is a terminal where you can type commands, a black hole made of real lines of my code, and a normal page below it for people who just want to read."
+          "Plain HTML, CSS and JavaScript, no framework. The intro plays space videos, the page is rendered on the server and works without JavaScript, and everything adapts to phones."
         ],
         [
           "Back-end",
@@ -578,8 +577,7 @@
         ]
       ],
       "features": [
-        "3D universe with six planets, a black hole and an asteroid belt (three.js)",
-        "A terminal with commands like help, cd projects and curl /api/projects",
+        "An intro with space videos and a project slider",
         "Server-rendered pages, a JSON API and an admin page",
         "12 back-end tests with node:test, run in GitHub Actions",
         "No cookies, no IP addresses, fonts on my own server"
@@ -588,12 +586,12 @@
         "type": "stats",
         "items": [
           [
-            "6",
-            "planets in a 3D universe"
-          ],
-          [
             "12",
             "back-end tests on every change"
+          ],
+          [
+            "1",
+            "SQLite database, my own API"
           ],
           [
             "0",
